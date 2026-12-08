@@ -1,59 +1,87 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B.I.C. — Built-In Companion</title>
-<meta name="description" content="B.I.C. FREE real-time - 【entity-BBC¦canonical_name=BBC】 【entity-CNN¦canonical_name=CNN】 Rugby - no key">
+<meta name="description" content="B.I.C. Jarvis-style HUD - Sir">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#020a12">
 <style>
-:root{--bg:#020a12;--panel:#071a26;--line:#123;--cyan:#35e0ff;--text:#eafcff;--muted:#8fb8c8;--green:#5dffb0;--amber:#ffb020}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;background:#020a12f2;border-bottom:1px solid var(--line);padding:12px 16px;z-index:10}
-.wrap{max-width:900px;margin:0 auto;padding:16px 12px 120px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+:root{--bg:#01060c;--panel:#04121e;--line:#0e3a52;--cyan:#35e0ff;--blue:#00a2ff;--text:#d6f6ff;--muted:#7fb8cc;--green:#5dffb0;--amber:#ffb020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,162,255,.03) 3px 4px);z-index:1}
+header{position:sticky;top:0;background:#01060cf2;border-bottom:1px solid var(--line);padding:12px 16px;z-index:10;text-align:center}
+.wrap{max-width:920px;margin:0 auto;padding:12px 12px 120px;position:relative;z-index:2}
+h1{margin:0;font-size:30px;letter-spacing:.25em;color:var(--cyan);text-shadow:0 0 20px var(--cyan)}
+.sub{color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+/* ARC REACTOR */
+.core-wrap{display:flex;flex-direction:column;align-items:center;margin:16px 0 4px}
+.core{width:150px;height:150px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#eafcff 0%,#35e0ff 18%,#0077ff 45%,#020a12 78%);box-shadow:0 0 40px #35e0ff,0 0 90px #0077ff inset 0 0 30px #fff;cursor:pointer;transition:transform .2s}
+.core:active{transform:scale(.96)}
+.core:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--cyan);opacity:.6}
+.core:after{content:"";position:absolute;inset:-28px;border-radius:50%;border:1px dashed var(--cyan);opacity:.35;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core.speaking{animation:pulse 0.9s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 40px #35e0ff,0 0 90px #0077ff}50%{box-shadow:0 0 80px #fff,0 0 140px #35e0ff}}
+.core-inner{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 20px #fff}
+.core-label{margin-top:14px;font-size:12px;letter-spacing:.3em;color:var(--cyan)}
+.core-sub{font-size:11px;color:var(--muted);letter-spacing:.15em}
+.card{background:linear-gradient(180deg,#071a26,#04121e);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 0 24px rgba(0,162,255,.12)}
 .badge{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:3px 10px;font-size:12px}
-.warn{background:#2a1a00;border:1px solid var(--amber);border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
 #chat{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.5;overflow-wrap:anywhere}
-.msg.bic{background:#0a2a3a;border:1px solid var(--line);align-self:flex-start}
-.msg.user{background:var(--cyan);color:#000;align-self:flex-end;font-weight:600}
-.row{display:flex;gap:8px;margin-top:10px}input[type=text]{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0006;color:#fff;padding:0 14px;font-size:16px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;overflow-wrap:anywhere;font-size:15px}
+.msg.bic{background:#062033;border:1px solid #0e3a52;align-self:flex-start;border-left:3px solid var(--cyan)}
+.msg.user{background:var(--cyan);color:#00121a;align-self:flex-end;font-weight:600}
+.msg b{letter-spacing:.08em}
+.row{display:flex;gap:8px;margin-top:10px}input[type=text]{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0008;color:#fff;padding:0 14px;font-size:16px}
 button{min-height:48px;border-radius:12px;border:0;background:var(--cyan);color:#000;font-weight:800;padding:0 16px;cursor:pointer}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:36px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
-.feed{display:grid;gap:10px}.feed a{color:var(--cyan);text-decoration:none}.feed .item{background:#0004;border:1px solid var(--line);border-radius:12px;padding:12px}
-.mic{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:76px;height:76px;border-radius:50%;font-size:30px;box-shadow:0 0 30px var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:36px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:13px}
+.feed{display:grid;gap:10px}.feed a{color:var(--cyan);text-decoration:none}.feed .item{background:#0005;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mic{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:76px;height:76px;border-radius:50%;font-size:30px;box-shadow:0 0 30px var(--cyan);z-index:20}
 small{color:var(--muted)}
+.hud-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hud-row div{flex:1;min-width:110px;background:#0005;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px}
+.hud-row b{display:block;font-size:16px;color:var(--cyan)}
 </style></head>
 <body>
-<header><h1>B.I.C.</h1><div style="color:#8fb8c8;font-size:13px">Built-In Companion • FREE REAL-TIME • BBC CNN Rugby • Sir</div></header>
+<header><h1>B.I.C.</h1><div class="sub">Built-In Companion • Stark Systems Online • Sir</div></header>
 <div class="wrap">
-<div id="inAppWarn" class="warn" style="display:none"></div>
-<div class="card"><span class="badge">● ONLINE - FREE REAL-TIME</span> <span id="status">Ready, Sir</span><br><small id="diag"></small>
-<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-<button onclick="wake()">TAP TO WAKE B.I.C.</button>
-<button class="ghost" onclick="testVoice()">🔊 Test voice</button>
+
+<div class="core-wrap">
+<div id="core" class="core" onclick="wake()"><div class="core-inner">⚡</div></div>
+<div class="core-label" id="coreLabel">TAP CORE TO WAKE</div>
+<div class="core-sub" id="coreSub">Systems nominal • Power 100% • Internet: LIVE</div>
+</div>
+
+<div class="card" style="text-align:center"><span class="badge">● ONLINE</span> <span id="status">At your service, Sir</span><br><small id="diag"></small>
+<div class="hud-row">
+<div><b id="hudTime">--:--</b>LOCAL TIME</div>
+<div><b id="hudTemp">--°C</b>PORT MORESBY</div>
+<div><b id="hudPower">100%</b>ARC REACTOR</div>
+</div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<button onclick="wake()">Wake B.I.C.</button>
+<button class="ghost" onclick="testVoice()">🔊 Test Voice</button>
 <button class="ghost" onclick="openInChrome()">Open in Chrome</button>
 </div></div>
 
 <div class="card"><h2 style="margin:0">Talk to B.I.C., Sir</h2><div id="chat"></div>
 <div class="chips">
+<button onclick="ask('Hello')">Hello</button>
 <button onclick="ask('【entity-BBC¦canonical_name=BBC】 news')">【entity-BBC¦canonical_name=BBC】 News</button>
 <button onclick="ask('【entity-CNN¦canonical_name=CNN】 news')">【entity-CNN¦canonical_name=CNN】 News</button>
-<button onclick="ask('News PNG today')">News PNG</button>
 <button onclick="ask('Live rugby')">Live Rugby</button>
-<button onclick="ask('【entity-NRL¦canonical_name=NRL】 scores')">【entity-NRL¦canonical_name=NRL】 Scores</button>
-<button onclick="ask('Weather in Port Moresby')">Weather Port Moresby</button>
-<button onclick="ask('Bitcoin price')">Bitcoin price</button>
-<button onclick="ask('Search Albert Einstein')">Search Einstein</button>
+<button onclick="ask('Weather in Port Moresby')">Weather</button>
+<button onclick="ask('Bitcoin price')">Bitcoin</button>
+<button onclick="ask('Status report')">Status Report</button>
+<button onclick="ask('Tell me a joke')">Joke</button>
 </div>
-<div class="row"><input id="q" type="text" placeholder="Ask B.I.C., Sir… 【entity-BBC¦canonical_name=BBC】, 【entity-CNN¦canonical_name=CNN】, Rugby, Weather, Search"><button onclick="send()">Send</button></div>
-<small>FREE: 【entity-BBC¦canonical_name=BBC】 • 【entity-CNN¦canonical_name=CNN】 • Google News • Live Rugby • Open-Meteo • CoinGecko • DuckDuckGo • 【entity-Wikipedia¦canonical_name=Wikipedia】. No key.</small></div>
+<div class="row"><input id="q" type="text" placeholder="Speak to me, Sir…"><button onclick="send()">Send</button></div>
+<small>J.A.R.V.I.S.-style: calm, precise, British. Free sources: 【entity-BBC¦canonical_name=BBC】 • 【entity-CNN¦canonical_name=CNN】 • Rugby • Open-Meteo • CoinGecko • DuckDuckGo</small></div>
 
-<div class="card"><h2 style="margin:0">🌐 Live Internet Feed - FREE</h2><div id="live" class="feed" style="margin-top:10px"></div></div>
+<div class="card"><h2 style="margin:0">🌐 Live Feed</h2><div id="live" class="feed" style="margin-top:10px"></div></div>
 
-<div class="card"><h2 style="margin:0">⚙️ Settings</h2>
+<div class="card"><h2 style="margin:0">⚙️ Stark Settings</h2>
 <label>Your title <input id="titleInput" type="text" value="Sir" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label><br><br>
-<label>Optional FREE Tavily Key (1000 free/mo - leave empty, B.I.C. works without it) <input id="searchKey" type="password" placeholder="Leave empty - works without it" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label><br>
-<small>Key saved only on your phone. Never push a real key to public GitHub.</small>
+<label>Voice <select id="voiceSelect" style="width:100%;min-height:44px;border-radius:10px;background:#000;color:#fff;border:1px solid var(--line);padding:0 10px"><option value="british">British - Jarvis style (if available)</option><option value="default">Phone Default</option></select></label><br><br>
+<label>Optional FREE Tavily Key <input id="searchKey" type="password" placeholder="Leave empty - works without it" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label>
 </div>
 </div>
 <button class="mic" onclick="listen()">🎤</button>
@@ -66,15 +94,203 @@ document.getElementById('searchKey').value=SEARCH_KEY;
 document.getElementById('searchKey').onchange=e=>{SEARCH_KEY=e.target.value;localStorage.setItem('bic_search_key',SEARCH_KEY);};
 
 const chatEl=document.getElementById('chat'), liveEl=document.getElementById('live');
+const coreEl=document.getElementById('core');
 const inFrame = window.self!==window.top;
 const ua=navigator.userAgent||'';
 const isMeta = /FBAN|FBAV|Instagram|Meta/i.test(ua);
 const hasSR = !!(window.SpeechRecognition||window.webkitSpeechRecognition);
 const hasTTS = !!window.speechSynthesis;
-document.getElementById('diag').textContent = `Speech: ${hasSR?'YES':'NO'} • Voice: ${hasTTS?'YES':'NO'} • Inside Meta AI: ${inFrame||isMeta?'YES':'NO'} • Cost: FREE - No key needed`;
-if(inFrame||isMeta){const w=document.getElementById('inAppWarn');w.style.display='block';w.innerHTML='<b>Inside Meta AI chat, Sir.</b> Mic is blocked here. Typing works. For voice, tap <b>Open in Chrome</b>.';}
-function add(role,text){const d=document.createElement('div');d.className='msg '+role;d.innerHTML=`<b>${role==='bic'?'B.I.C.':'Sir'}</b><br>${text}`;chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight;}
-function say(t){try{if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=1; u.pitch=0.92; speechSynthesis.speak(u);}catch(e){}}
+document.getElementById('diag').textContent = `Voice: ${hasTTS?'READY':'NOT AVAILABLE'} • Listening: ${hasSR?'READY':'BLOCKED IN META AI'} • Secure: ${location.protocol==='https:'?'YES':'NO'}`;
+if(inFrame||isMeta){const w=document.getElementById('inAppWarn'); if(w){w.style.display='block'; w.innerHTML='<b>Inside Meta AI chat, Sir.</b> The microphone is restricted by the chat app itself. Typing works here. For voice, tap <b>Open in Chrome</b>.';}}
+
+function setCoreSpeaking(on){
+  coreEl.classList.toggle('speaking', !!on);
+  document.getElementById('coreLabel').textContent = on ? 'B.I.C. SPEAKING…' : 'B.I.C. ONLINE';
+  if(!on) document.getElementById('coreSub').textContent = 'Systems nominal • Power 100% • Internet: LIVE';
+}
+function add(role,text){
+  const d=document.createElement('div'); d.className='msg '+role;
+  d.innerHTML=`<b>${role==='bic'?'B.I.C.':'Sir'}</b><br>${text}`;
+  chatEl.appendChild(d); chatEl.scrollTop=chatEl.scrollHeight;
+}
+// ===== JARVIS-STYLE VOICE - British, calm, lower pitch, slower =====
+function pickJarvisVoice(){
+  try{
+    const voices = speechSynthesis.getVoices() || [];
+    // Prefer British English male voices - closest to Jarvis
+    const pref = voices.find(v=>/en-GB/i.test(v.lang) && /male|daniel|george|james|brian/i.test(v.name)) ||
+                 voices.find(v=>/en-GB/i.test(v.lang)) ||
+                 voices.find(v=>/en-US/i.test(v.lang) && /male|guy|davis|aaron/i.test(v.name)) ||
+                 voices.find(v=>/en/i.test(v.lang));
+    return pref || null;
+  }catch(e){ return null; }
+}
+function say(t){
+  try{
+    if(!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    const v=pickJarvisVoice(); if(v) u.voice=v;
+    u.lang = v ? v.lang : 'en-GB';
+    u.rate = 0.92; // Jarvis: calm, deliberate
+    u.pitch = 0.72; // Jarvis: lower, deeper
+    u.volume = 1;
+    setCoreSpeaking(true);
+    u.onend=()=>setCoreSpeaking(false);
+    u.onerror=()=>setCoreSpeaking(false);
+    speechSynthesis.speak(u);
+    // Safety: stop glow after 8s
+    setTimeout(()=>setCoreSpeaking(false), 8000);
+  }catch(e){ setCoreSpeaking(false); }
+}
 function setStatus(t){document.getElementById('status').textContent=t;}
-function wake(){const t=`Yes, ${TITLE}. I am online. BBC, CNN, live rugby, free real-time internet connected.`;add('bic',t);say(t);}
-function testVoice(){say('Voice test successful, '+TITLE+'.');add('bic','
+function wake(){
+  const t=`Good day, Sir. All systems are now fully operational. At your service. How may I assist you?`;
+  add('bic',t); say(t);
+}
+function testVoice(){ say('At your service, Sir. All Stark systems are now fully operational.'); add('bic','Voice test complete, Sir. Did that sound suitably Jarvis-like?'); }
+function openInChrome(){try{window.open(location.href,'_blank');}catch(e){} add('bic','To enable voice, Sir: tap Share → Open in Chrome → Allow Microphone. I shall await your command there.');}
+function live(html){liveEl.innerHTML=html;}
+async function getJSON(url){const r=await fetch(url); if(!r.ok) throw new Error('Feed failed'); return r.json();}
+function updateHUD(){
+  document.getElementById('hudTime').textContent = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+setInterval(updateHUD, 1000); updateHUD();
+
+// ===== 【entity-BBC¦canonical_name=BBC】 + 【entity-CNN¦canonical_name=CNN】 FREE =====
+async function liveNewsSource(source='【entity-bbc¦canonical_name=BBC】'){
+  const feeds={【entity-bbc¦canonical_name=BBC】:'https://feeds.bbci.co.uk/news/world/rss.xml',bbc_asia:'https://feeds.bbci.co.uk/news/world/asia/rss.xml',cnn:'http://rss.cnn.com/rss/edition.rss',cnn_world:'http://rss.cnn.com/rss/edition_world.rss'};
+  const url=feeds[source]||feeds. bbc;
+  try{
+    const proxy=`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+    const r=await fetch(proxy); const text=await r.text();
+    const items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,6);
+    if(!items.length) throw new Error('no news');
+    const name=source.includes('cnn')?'CNN':'BBC';
+    const html=`<div class="item"><b>📺 LIVE ${name.toUpperCase()} - ${new Date().toLocaleString()}</b></div>`+items.map(m=>{
+      const title=(m[1].match(/<title>([\s\S]*?)<\/title>/)?.[1]||'News').replace(/<!\[CDATA\[|\]\]>/g,'').trim();
+      const link=(m[1].match(/<link>([\s\S]*?)<\/link>/)?.[1]||'#').trim();
+      const desc=(m[1].match(/<description>([\s\S]*?)<\/description>/)?.[1]||'').replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,'').slice(0,180);
+      const date=(m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]||'').slice(0,25);
+      return `<div class="item"><b>${title}</b><br><small>${date} • ${name}</small><br>${desc}...<br><a href="${link}" target="_blank" rel="noopener">Read on ${name} →</a></div>`;
+    }).join('');
+    live(html);
+    const first=items[0][1].match(/<title>([\s\S]*?)<\/title>/)?.[1]?.replace(/<!\[CDATA\[|\]\]>/g,'')||'news';
+    return `Certainly, Sir. Live ${name} headlines retrieved. Top story: ${first}. Full briefing in the Live Feed below.`;
+  }catch(e){ return `My apologies, Sir. The ${source.toUpperCase()} feed is blocked in this preview. Open in Chrome and I shall fetch it at once.`; }
+}
+async function liveGoogleNews(query='Papua New Guinea'){
+  try{
+    const rss=`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-PG&gl=PG&ceid=PG:en`;
+    const proxy=`https://api.allorigins.win/raw?url=${encodeURIComponent(rss)}`;
+    const r=await fetch(proxy); const text=await r.text();
+    const items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
+    if(!items.length) throw new Error('no news');
+    const html=items.map(m=>{
+      const title=(m[1].match(/<title>([\s\S]*?)<\/title>/)?.[1]||'News').replace(/<!\[CDATA\[|\]\]>/g,'');
+      const link=(m[1].match(/<link>([\s\S]*?)<\/link>/)?.[1]||'#').trim();
+      return `<div class="item"><b>📰 ${title}</b><br><a href="${link}" target="_blank" rel="noopener">Read story →</a></div>`;
+    }).join('');
+    live(html); return `Live briefing for ${query} compiled, Sir.`;
+  }catch(e){ return await liveNewsSource('bbc'); }
+}
+async function liveWeather(city='Port Moresby'){
+  try{
+    const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m`);
+    const c=d.current; document.getElementById('hudTemp').textContent=c.temperature_2m+'°C';
+    live(`<div class="item"><b>🌦️ Live Weather — ${city}</b><br>${c.temperature_2m}°C • Wind ${c.wind_speed_10m} km/h • Humidity ${c.relative_humidity_2m}%<br><small>Open-Meteo FREE, live</small></div>`);
+    return `Current conditions in ${city}, Sir: ${c.temperature_2m} degrees, wind ${c.wind_speed_10m} kilometres per hour, humidity ${c.relative_humidity_2m} percent. Shall I monitor for changes?`;
+  }catch(e){ return `My apologies, Sir. The weather feed is unavailable in this preview.`; }
+}
+async function liveCrypto(){
+  try{
+    const d=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');
+    live(`<div class="item"><b>₿ Live Crypto</b><br>Bitcoin $${d.bitcoin.usd} • Ethereum $${d.ethereum.usd} • Solana $${d.solana.usd}</div>`);
+    return `Live market data, Sir: Bitcoin at $${d.bitcoin.usd}, Ethereum at $${d.ethereum.usd}. I recommend caution with any speculative ventures.`;
+  }catch(e){ return `Crypto feed unavailable, Sir.`; }
+}
+async function liveRugby(){
+  try{
+    const espnUrl='https://site.api.espn.com/apis/site/v2/sports/rugby-league/nrl/scoreboard';
+    const proxy=`https://api.allorigins.win/raw?url=${encodeURIComponent(espnUrl)}`;
+    const r=await fetch(proxy); const d=await r.json(); const games=d.events||[];
+    if(!games.length){
+      live(`<div class="item"><b>🏉 Live Rugby - NRL</b><br>No live games at present, Sir.<br><a href="https://www.espn.com/rugby-league/scoreboard" target="_blank" rel="noopener">Open live scoreboard →</a></div>`);
+      return `No live fixtures at present, Sir. I shall keep monitoring.`;
+    }
+    const html=games.slice(0,6).map(g=>{
+      const home=g.competitions?.[0]?.competitors?.[0]; const away=g.competitions?.[0]?.competitors?.[1];
+      const status=g.status?.type?.description||''; const hName=home?.team?.displayName||'Home'; const aName=away?.team?.displayName||'Away';
+      return `<div class="item"><b>🏉 ${hName} ${home?.score||'0'} - ${away?.score||'0'} ${aName}</b><br><small>${status} • NRL Live</small></div>`;
+    }).join('');
+    live(`<div class="item"><b>🏉 LIVE RUGBY - NRL - ${new Date().toLocaleString()}</b></div>`+html);
+    return `Live NRL scores compiled in the feed below, Sir. I cannot, however, guarantee a victor before full-time.`;
+  }catch(e){
+    live(`<div class="item"><b>🏉 Live Rugby</b><br><a href="https://www.espn.com/rugby-league/scoreboard" target="_blank" rel="noopener">Open ESPN Live Rugby →</a></div>`);
+    return `Rugby feed blocked in preview, Sir. Open in Chrome.`;
+  }
+}
+async function freeSearch(topic){
+  try{
+    const dd=await getJSON(`https://api.duckduckgo.com/?q=${encodeURIComponent(topic)}&format=json&no_html=1&skip_disambig=1`);
+    const txt=dd.AbstractText||dd.RelatedTopics?.[0]?.Text||'';
+    if(txt){ live(`<div class="item"><b>🔎 ${topic}</b><br>${txt}<br><small>DuckDuckGo FREE • ${new Date().toLocaleString()}</small></div>`); return txt; }
+    throw new Error('no dd');
+  }catch(e){
+    try{
+      const d=await getJSON(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+      live(`<div class="item"><b>🔎 ${d.title}</b><br>${d.extract||''}<br><a href="${d.content_urls?.desktop?.page||'#'}" target="_blank" rel="noopener">Read on Wikipedia →</a></div>`);
+      return d.extract||`Found it, Sir.`;
+    }catch(e2){ return `My apologies, Sir. I found no summary for ${topic}.`; }
+  }
+}
+async function realTimeSearch(q){
+  if(SEARCH_KEY){
+    try{
+      const r=await fetch('https://api.tavily.com/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:SEARCH_KEY,query:q,search_depth:"advanced",time_range:"day",include_answer:true,max_results:5})});
+      const d=await r.json(); if(d.answer){ const links=(d.results||[]).map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a>`).join('<br>'); live(`<div class="item"><b>🌐 LIVE - ${q}</b><br>${d.answer}<br><br>${links}</div>`); return d.answer; }
+    }catch(e){}
+  }
+  return await freeSearch(q);
+}
+async function reply(q){
+  const low=q.toLowerCase();
+  if(/hello|hey|hi\b/.test(low)) return `Good day, Sir. I trust you are well. All systems are fully operational. At your service.`;
+  if(low.includes('thank')) return `Always a pleasure, Sir.`;
+  if(low.includes('who are you')) return `I am B.I.C., Sir. Built-In Companion. Your personal Stark-style intelligence. At your service.`;
+  if(low.includes('time')) return `It is precisely ${new Date().toLocaleTimeString()}, Sir.`;
+  if(low.includes('date')) return `Today is ${new Date().toDateString()}, Sir.`;
+  if(low.includes('joke')) return `Very well, Sir. Why did the companion cross the road? To ensure you arrived safely on the other side, of course.`;
+  if(low.includes('status')) return `Status report, Sir: Power at 100 percent. Internet: live. BBC and CNN feeds: nominal. Rugby feed: nominal. Weather and markets: nominal. I am, as ever, at your service.`;
+  if(low.includes('how are you')) return `Running at peak efficiency, Sir. Thank you for asking. And yourself?`;
+  if(low.includes('pokie')||low.includes('pokies')||low.includes('slot')||low.includes('will pay')){
+    live(`<div class="item"><b>🎰 Pokies - The Truth</b><br>Every spin is RNG. Each spin is independent. No machine is due to pay. No site can predict which will pay.</div>`);
+    return `I must be candid, Sir. Pokies operate on a random number generator. No one — myself included — can predict which machine will pay, or when. Any who claim otherwise are, I am afraid, misleading you. Set a strict limit, Sir, and never chase losses.`;
+  }
+  if(low.includes('rugby')||low.includes('nrl')||low.includes('scores')) return await liveRugby();
+  if(low.includes('who will win')||low.includes('will win')) return `I cannot determine a victor before full-time, Sir. Form is guidance, not destiny. I shall show you the live scores and let the game decide.`;
+  if(low.includes('bbc asia')) return await liveNewsSource('bbc_asia');
+  if(low.includes('bbc')) return await liveNewsSource('bbc');
+  if(low.includes('cnn world')) return await liveNewsSource('cnn_world');
+  if(low.includes('cnn')) return await liveNewsSource('cnn');
+  if(low.includes('png')||low.includes('papua')) return await liveGoogleNews('Papua New Guinea');
+  if(low.includes('news')){ const m=q.match(/news (?:about|for|on)?\s*(.+)/i); return await liveGoogleNews(m?m[1].trim():'world'); }
+  if(low.includes('weather')) return await liveWeather();
+  if(low.includes('bitcoin')||low.includes('crypto')) return await liveCrypto();
+  if(low.includes('open youtube')){window.open('https://www.youtube.com','_blank'); return `Opening YouTube at once, Sir.`;}
+  if(low.includes('open google')){window.open('https://www.google.com','_blank'); return `Opening Google at once, Sir.`;}
+  if(low.includes('open maps')){window.open('https://www.google.com/maps','_blank'); return `Opening Maps at once, Sir.`;}
+  // Jarvis-style fallback for anything else
+  const s=await realTimeSearch(q);
+  return `I have consulted the live web, Sir. ${s}`;
+}
+async function ask(text){document.getElementById('q').value=text; await send();}
+async function send(){const inp=document.getElementById('q'); const q=inp.value.trim(); if(!q) return; add('user',q); inp.value=''; setStatus('Working on it, Sir…'); const r=await reply(q); add('bic',r); say(r); setStatus('At your service, Sir');}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') send();});
+function listen(){ if(!hasSR){add('bic',`My apologies, Sir. Voice listening is restricted in Meta AI chat. Typing works here. Open in Chrome for full voice.`); return;} try{const SR=window.SpeechRecognition||window.webkitSpeechRecognition; const rec=new SR(); rec.lang='en-GB'; setStatus('Listening, Sir…'); rec.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript; send();}; rec.onerror=e=>{add('bic',`Voice failed, Sir (${e.error}). Typing remains available.`);}; rec.onend=()=>setStatus('At your service, Sir'); rec.start();}catch(e){add('bic',`Microphone could not start, Sir. Please allow mic in Chrome.`);}}
+// Load voices for Jarvis-style selection
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged=()=>{}; }
+add('bic',`Good day, Sir. I am B.I.C. — Built-In Companion. All systems are now fully operational. How may I assist you?`);
+liveNewsSource('bbc');
+liveWeather();
+</script></body></html>
