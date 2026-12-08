@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B.I.C. — Built-In Companion</title>
-<meta name="description" content="B.I.C. Built-In Companion with live internet feed">
+<meta name="description" content="B.I.C. FREE real-time internet - no key needed">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#020a12">
 <style>
-:root{--bg:#020a12;--panel:#071a26;--line:#123;--cyan:#35e0ff;--text:#eafcff;--muted:#8fb8c8;--amber:#ffb020;--green:#5dffb0;--danger:#ff5d7a}
+:root{--bg:#020a12;--panel:#071a26;--line:#123;--cyan:#35e0ff;--text:#eafcff;--muted:#8fb8c8;--green:#5dffb0;--amber:#ffb020}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{position:sticky;top:0;background:#020a12f2;border-bottom:1px solid var(--line);padding:12px 16px;z-index:10}
 .wrap{max-width:900px;margin:0 auto;padding:16px 12px 120px}
-h1{margin:0;font-size:28px;letter-spacing:.12em}.sub{color:var(--muted);font-size:13px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
 .badge{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:3px 10px;font-size:12px}
 .warn{background:#2a1a00;border:1px solid var(--amber);border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
@@ -21,95 +20,142 @@ button{min-height:48px;border-radius:12px;border:0;background:var(--cyan);color:
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:36px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
 .feed{display:grid;gap:10px}.feed a{color:var(--cyan);text-decoration:none}.feed .item{background:#0004;border:1px solid var(--line);border-radius:12px;padding:12px}
-pre{white-space:pre-wrap;overflow:auto;background:#000;color:#aef2ff;padding:12px;border-radius:12px;font-size:12px}
 .mic{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:76px;height:76px;border-radius:50%;font-size:30px;box-shadow:0 0 30px var(--cyan)}
 small{color:var(--muted)}
-#status{font-size:14px}
 </style></head>
 <body>
-<header><h1>B.I.C.</h1><div class="sub">Built-In Companion • Live Internet Feed • Sir</div></header>
+<header><h1>B.I.C.</h1><div style="color:#8fb8c8;font-size:13px">Built-In Companion • FREE REAL-TIME • NO KEY • Sir</div></header>
 <div class="wrap">
 <div id="inAppWarn" class="warn" style="display:none"></div>
-<div class="card"><span class="badge">● ONLINE</span> <span id="status">Ready, Sir — tap mic or type</span><br><small id="diag"></small>
+<div class="card"><span class="badge">● ONLINE - FREE REAL-TIME</span> <span id="status">Ready, Sir</span><br><small id="diag"></small>
 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
 <button onclick="wake()">TAP TO WAKE B.I.C.</button>
-<button class="ghost" onclick="testVoice()">🔊 Test voice aloud</button>
+<button class="ghost" onclick="testVoice()">🔊 Test voice</button>
 <button class="ghost" onclick="openInChrome()">Open in Chrome</button>
 </div></div>
 
 <div class="card"><h2 style="margin:0">Talk to B.I.C., Sir</h2><div id="chat"></div>
 <div class="chips">
-<button onclick="ask('Hello')">Hello</button><button onclick="ask('What time is it?')">Time</button>
-<button onclick="ask('Weather in Port Moresby')">Weather Port Moresby</button><button onclick="ask('Latest news')">Latest news</button>
-<button onclick="ask('Bitcoin price')">Bitcoin price</button><button onclick="ask('Search Albert Einstein')">Search Einstein</button>
-<button onclick="ask('Tell me a joke')">Joke</button><button onclick="ask('Status report')">Status</button>
+<button onclick="ask('Latest news')">Latest news</button>
+<button onclick="ask('News PNG today')">News PNG</button>
+<button onclick="ask('Weather in Port Moresby')">Weather Port Moresby</button>
+<button onclick="ask('Bitcoin price')">Bitcoin price</button>
+<button onclick="ask('Search Albert Einstein')">Search Einstein</button>
+<button onclick="ask('Latest AI news')">AI News</button>
 </div>
-<div class="row"><input id="q" type="text" placeholder="Ask B.I.C., Sir… e.g. Latest news, Weather, Search 【entity-Elon Musk¦canonical_name=Elon Musk】"><button onclick="send()">Send</button></div>
-<small>Live sources: 【entity-Wikipedia¦canonical_name=Wikipedia】 • Open-Meteo Weather • Hacker News • CoinGecko • DuckDuckGo instant answers. No API key needed.</small></div>
+<div class="row"><input id="q" type="text" placeholder="Ask anything live, Sir… e.g. News PNG, Latest AI news"><button onclick="send()">Send</button></div>
+<small>FREE sources, no key: Google News RSS • DuckDuckGo • Wikipedia • Hacker News • Open-Meteo • CoinGecko</small></div>
 
-<div class="card"><h2 style="margin:0">🌐 Live Internet Feed</h2><small>Auto-refreshes. Tap a chip above or type “news / weather / bitcoin / search ___”</small><div id="live" class="feed" style="margin-top:10px"></div></div>
+<div class="card"><h2 style="margin:0">🌐 Live Internet Feed - FREE</h2><div id="live" class="feed" style="margin-top:10px"></div></div>
 
-<div class="card"><h2 style="margin:0">⚙️ Settings</h2>
+<div class="card"><h2 style="margin:0">⚙️ Settings - Optional FREE Keys (only if you want even faster search)</h2>
 <label>Your title <input id="titleInput" type="text" value="Sir" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label><br><br>
-<label>Optional AI key (OpenAI / Gemini) — for smarter answers <input id="apiKey" type="password" placeholder="sk-..." style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label><br>
-<small>Key is stored only in your browser (localStorage). If no key, B.I.C. uses free live APIs + local logic. B.I.C. never sends your key to this site’s server.</small>
+<label>Optional FREE Tavily Key (1000 free/mo) <input id="searchKey" type="password" placeholder="Leave empty - B.I.C. works without it" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label><br>
+<small>Leave empty = B.I.C. uses 100% free sources below. Add key later only if you want it.</small>
 </div>
-<div class="card"><h2>How live feed works</h2><pre id="howto">【entity-Wikipedia¦canonical_name=Wikipedia】: https://en.wikipedia.org/api/rest_v1/page/summary/{topic}
-Weather: https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m
-News: https://hn.algolia.com/api/v1/search?tags=front_page
-Crypto: https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd
-Search fallback: https://api.duckduckgo.com/?q={q}&format=json&no_html=1</pre></div>
 </div>
 <button class="mic" onclick="listen()">🎤</button>
 <script>
 let TITLE = localStorage.getItem('bic_title')||'Sir';
 document.getElementById('titleInput').value=TITLE;
-document.getElementById('titleInput').onchange=e=>{TITLE=e.target.value||'Sir';localStorage.setItem('bic_title',TITLE);say('Noted, '+TITLE+'.');};
-let APIKEY = localStorage.getItem('bic_key')||''; document.getElementById('apiKey').value=APIKEY;
-document.getElementById('apiKey').onchange=e=>{APIKEY=e.target.value;localStorage.setItem('bic_key',APIKEY);};
+document.getElementById('titleInput').onchange=e=>{TITLE=e.target.value||'Sir';localStorage.setItem('bic_title',TITLE);};
+let SEARCH_KEY = localStorage.getItem('bic_search_key')||'';
+document.getElementById('searchKey').value=SEARCH_KEY;
+document.getElementById('searchKey').onchange=e=>{SEARCH_KEY=e.target.value;localStorage.setItem('bic_search_key',SEARCH_KEY);};
+
 const chatEl=document.getElementById('chat'), liveEl=document.getElementById('live');
 const inFrame = window.self!==window.top;
 const ua=navigator.userAgent||'';
 const isMeta = /FBAN|FBAV|Instagram|Meta/i.test(ua);
 const hasSR = !!(window.SpeechRecognition||window.webkitSpeechRecognition);
 const hasTTS = !!window.speechSynthesis;
-document.getElementById('diag').textContent = `Speech Recognition: ${hasSR?'YES':'NO'} • Speech Synthesis: ${hasTTS?'YES':'NO'} • Inside Meta AI preview: ${inFrame||isMeta?'YES':'NO'} • Secure: ${location.protocol==='https:'?'YES':'NO'}`;
-if(inFrame||isMeta){const w=document.getElementById('inAppWarn');w.style.display='block';w.innerHTML='<b>Inside Meta AI chat, Sir.</b> Mic is blocked by the chat app here. Typing works here. For voice, tap <b>Open in Chrome</b>, allow Microphone, then tap 🎤.';}
+document.getElementById('diag').textContent = `Speech: ${hasSR?'YES':'NO'} • Voice: ${hasTTS?'YES':'NO'} • Inside Meta AI: ${inFrame||isMeta?'YES':'NO'} • Cost: FREE - No key needed`;
+if(inFrame||isMeta){const w=document.getElementById('inAppWarn');w.style.display='block';w.innerHTML='<b>Inside Meta AI chat, Sir.</b> Mic is blocked here. Typing works. For voice, tap <b>Open in Chrome</b>.';}
 function add(role,text){const d=document.createElement('div');d.className='msg '+role;d.innerHTML=`<b>${role==='bic'?'B.I.C.':'Sir'}</b><br>${text}`;chatEl.appendChild(d);chatEl.scrollTop=chatEl.scrollHeight;}
-function say(t){try{ if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=1; u.pitch=0.92; speechSynthesis.speak(u);}catch(e){}}
+function say(t){try{if(!window.speechSynthesis) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=1; u.pitch=0.92; speechSynthesis.speak(u);}catch(e){}}
 function setStatus(t){document.getElementById('status').textContent=t;}
-function wake(){const t=`Yes, ${TITLE}. I am online and listening. Live internet feed connected.`;add('bic',t);say(t);}
-function testVoice(){say('Voice test successful, '+TITLE+'.');add('bic','Voice test spoken, '+TITLE+'. Did you hear me?');}
-function openInChrome(){try{window.open(location.href,'_blank');}catch(e){} add('bic','To open in Chrome, '+TITLE+': tap Share on this page → Open in Chrome / Open in Browser → Allow Microphone.');}
+function wake(){const t=`Yes, ${TITLE}. I am online. Free real-time internet connected, no key needed.`;add('bic',t);say(t);}
+function testVoice(){say('Voice test successful, '+TITLE+'.');add('bic','Voice test spoken, '+TITLE+'.');}
+function openInChrome(){try{window.open(location.href,'_blank');}catch(e){} add('bic','Tap Share → Open in Chrome → Allow Microphone, '+TITLE+'.');}
 function live(html){liveEl.innerHTML=html;}
-async function getJSON(url){const r=await fetch(url); if(!r.ok) throw new Error('Feed failed '+r.status); return r.json();}
-async function liveNews(){try{const d=await getJSON('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=6'); live(d.hits.map(h=>`<div class="item"><b>📰 ${h.title||'News'}</b><br><a href="${h.url||'#'}" target="_blank" rel="noopener">Open story →</a> <small>${h.points||0} points</small></div>`).join('')); return `Here are the top live stories, ${TITLE}.`;}catch(e){return `Live news feed is blocked in this preview, ${TITLE}. Open in Chrome for live news.`;}}
-async function liveWeather(city='Port Moresby'){try{const coords={'port moresby':[-9.47,147.15],'sydney':[-33.86,151.20],'london':[51.50,-0.12],'new york':[40.71,-74.00],'tokyo':[35.67,139.65]}; const c=coords[city.toLowerCase()]||[-9.47,147.15]; const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${c[0]}&longitude=${c[1]}&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m`); const cur=d.current; live(`<div class="item"><b>🌦️ Live Weather — ${city}</b><br>${cur.temperature_2m}°C • Wind ${cur.wind_speed_10m} km/h • Humidity ${cur.relative_humidity_2m}% • Code ${cur.weather_code}<br><small>Source: Open-Meteo, live</small></div>`); return `Live weather for ${city}, ${TITLE}: ${cur.temperature_2m} degrees, wind ${cur.wind_speed_10m} km/h.`;}catch(e){return `Weather feed blocked in preview, ${TITLE}. Open in Chrome for live weather.`;}}
-async function liveCrypto(){try{const d=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd'); live(`<div class="item"><b>₿ Live Crypto</b><br>Bitcoin $${d.bitcoin.usd} • Ethereum $${d.ethereum.usd} • Solana $${d.solana.usd}<br><small>Source: CoinGecko, live</small></div>`); return `Live prices, ${TITLE}: Bitcoin $${d.bitcoin.usd}, Ethereum $${d.ethereum.usd}.`;}catch(e){return `Crypto feed blocked in preview, ${TITLE}.`;}}
-async function liveSearch(topic){try{const d=await getJSON(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`); live(`<div class="item"><b>🔎 ${d.title}</b><br>${d.extract||''}<br><a href="${d.content_urls?.desktop?.page||'#'}" target="_blank" rel="noopener">Read on Wikipedia →</a></div>`); return `${d.extract||'Found it, '+TITLE+'.'} `;}catch(e){try{const dd=await getJSON(`https://api.duckduckgo.com/?q=${encodeURIComponent(topic)}&format=json&no_html=1&skip_disambig=1`); const txt=dd.AbstractText||dd.RelatedTopics?.[0]?.Text||''; live(`<div class="item"><b>🔎 ${topic}</b><br>${txt}<br><small>Source: DuckDuckGo</small></div>`); return txt||`I searched the live web for ${topic}, ${TITLE}, but got no summary. Try opening in Chrome.`;}catch(e2){return `Live search blocked in preview, ${TITLE}. Open in Chrome.`;}}}
-async function askAI(q){ if(!APIKEY) return null; try{ const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+APIKEY},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:'You are B.I.C. Built-In Companion. Address user as '+TITLE+'. Be concise, witty, helpful.'},{role:'user',content:q}]})}); const d=await r.json(); return d.choices?.[0]?.message?.content||null; }catch(e){return null;}}
+async function getJSON(url){const r=await fetch(url); if(!r.ok) throw new Error('Feed failed'); return r.json();}
+
+// ===== FREE REAL-TIME NEWS - Google News RSS via free proxy, NO KEY =====
+async function liveGoogleNews(query='Papua New Guinea'){
+  try{
+    const rss = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-PG&gl=PG&ceid=PG:en`;
+    const proxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(rss)}`;
+    const r = await fetch(proxy);
+    const text = await r.text();
+    const items = [...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
+    if(!items.length) throw new Error('no news');
+    const html = items.map(m=>{
+      const title = (m[1].match(/<title>([\s\S]*?)<\/title>/)?.[1]||'News').replace(/<!\[CDATA\[|\]\]>/g,'');
+      const link = (m[1].match(/<link>([\s\S]*?)<\/link>/)?.[1]||'#').trim();
+      const date = (m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]||'').slice(0,25);
+      return `<div class="item"><b>📰 ${title}</b><br><small>${date}</small><br><a href="${link}" target="_blank" rel="noopener">Read story →</a></div>`;
+    }).join('');
+    live(html);
+    const firstTitle = items[0][1].match(/<title>([\s\S]*?)<\/title>/)?.[1]?.replace(/<!\[CDATA\[|\]\]>/g,'')||'news';
+    return `Live Google News for ${query}, ${TITLE}. Top story: ${firstTitle}. Full list in Live Feed below.`;
+  }catch(e){ return await liveNewsHN(); }
+}
+async function liveNewsHN(){try{const d=await getJSON('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=6'); live(d.hits.map(h=>`<div class="item"><b>📰 ${h.title||'News'}</b><br><a href="${h.url||'#'}" target="_blank" rel="noopener">Open story →</a></div>`).join('')); return `Top live stories, ${TITLE}.`;}catch(e){return `News blocked in preview, ${TITLE}. Open in Chrome.`;}}
+async function liveWeather(city='Port Moresby'){try{const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m`); const c=d.current; live(`<div class="item"><b>🌦️ Live Weather — ${city}</b><br>${c.temperature_2m}°C • Wind ${c.wind_speed_10m} km/h • Humidity ${c.relative_humidity_2m}%<br><small>Open-Meteo FREE, live</small></div>`); return `Live weather ${city}, ${TITLE}: ${c.temperature_2m} degrees, wind ${c.wind_speed_10m} km/h.`;}catch(e){return `Weather blocked in preview, ${TITLE}.`;}}
+async function liveCrypto(){try{const d=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd'); live(`<div class="item"><b>₿ Live Crypto</b><br>Bitcoin $${d.bitcoin.usd} • Ethereum $${d.ethereum.usd} • Solana $${d.solana.usd}<br><small>CoinGecko FREE, live</small></div>`); return `Bitcoin $${d.bitcoin.usd}, Ethereum $${d.ethereum.usd}, ${TITLE}.`;}catch(e){return `Crypto blocked, ${TITLE}.`;}}
+// ===== FREE REAL-TIME SEARCH - DuckDuckGo + Wikipedia, NO KEY =====
+async function freeSearch(topic){
+  try{
+    const dd = await getJSON(`https://api.duckduckgo.com/?q=${encodeURIComponent(topic)}&format=json&no_html=1&skip_disambig=1`);
+    const txt = dd.AbstractText || dd.RelatedTopics?.[0]?.Text || '';
+    if(txt){
+      live(`<div class="item"><b>🔎 ${topic} - FREE LIVE</b><br>${txt}<br><small>Source: DuckDuckGo FREE • ${new Date().toLocaleString()}</small></div>`);
+      return txt;
+    }
+    throw new Error('no dd');
+  }catch(e){
+    try{
+      const d=await getJSON(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+      live(`<div class="item"><b>🔎 ${d.title}</b><br>${d.extract||''}<br><a href="${d.content_urls?.desktop?.page||'#'}" target="_blank" rel="noopener">Read on Wikipedia →</a></div>`);
+      return d.extract||`Found it, ${TITLE}.`;
+    }catch(e2){ return `I searched the free web for ${topic}, ${TITLE}, but got no summary. Try again in Chrome.`; }
+  }
+}
+async function realTimeSearch(q){
+  // If user DID add a free Tavily key, use it for better answers. If not, use FREE sources.
+  if(SEARCH_KEY){
+    try{
+      const r=await fetch('https://api.tavily.com/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:SEARCH_KEY,query:q,search_depth:"advanced",time_range:"day",include_answer:true,max_results:5})});
+      const d=await r.json();
+      if(d.answer){
+        const links=(d.results||[]).map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a>`).join('<br>');
+        live(`<div class="item"><b>🌐 LIVE - ${q}</b><br>${d.answer}<br><br>${links}</div>`);
+        return d.answer;
+      }
+    }catch(e){}
+  }
+  return await freeSearch(q);
+}
 async function reply(q){
- const low=q.toLowerCase();
- if(/hello|hey|hi\b/.test(low)) return `Hello, ${TITLE}. Live internet connected.`;
- if(low.includes('time')) return `It is ${new Date().toLocaleTimeString()}, ${TITLE}.`;
- if(low.includes('date')) return `Today is ${new Date().toDateString()}, ${TITLE}.`;
- if(low.includes('joke')) return `Why did the companion cross the road, ${TITLE}? To get to the other side — built right in.`;
- if(low.includes('status')) return `All systems nominal, ${TITLE}. Live feed: Wikipedia, Open-Meteo, Hacker News, CoinGecko — all reachable from Chrome.`;
- if(low.includes('news')) return await liveNews();
- if(low.includes('weather')){ const m=q.match(/weather (?:in|for)?\s*(.+)/i); return await liveWeather(m?m[1].trim():'Port Moresby');}
- if(low.includes('bitcoin')||low.includes('crypto')||low.includes('price')) return await liveCrypto();
- if(low.startsWith('search ')||low.startsWith('who is')||low.startsWith('what is')){ const topic=q.replace(/^(search|who is|what is)\s*/i,''); return await liveSearch(topic);}
- if(low.includes('open youtube')){window.open('https://www.youtube.com','_blank'); return `Opening YouTube, ${TITLE}.`;}
- if(low.includes('open google')){window.open('https://www.google.com','_blank'); return `Opening Google, ${TITLE}.`;}
- if(low.includes('open maps')){window.open('https://www.google.com/maps','_blank'); return `Opening Maps, ${TITLE}.`;}
- const ai=await askAI(q); if(ai) return ai;
- const s=await liveSearch(q); if(s && s.length>20) return s;
- return `Understood, ${TITLE}. Try “latest news”, “weather in Port Moresby”, “bitcoin price”, or “search Albert Einstein”.`;
+  const low=q.toLowerCase();
+  if(/hello|hey|hi\b/.test(low)) return `Hello, ${TITLE}. Free real-time internet connected, no key needed.`;
+  if(low.includes('time')) return `It is ${new Date().toLocaleTimeString()}, ${TITLE}.`;
+  if(low.includes('date')) return `Today is ${new Date().toDateString()}, ${TITLE}.`;
+  if(low.includes('joke')) return `Why did the companion cross the road, ${TITLE}? To get to the other side — built right in.`;
+  if(low.includes('status')) return `All systems nominal, ${TITLE}. Cost: FREE. Sources: Google News, DuckDuckGo, Wikipedia, Open-Meteo, CoinGecko.`;
+  if(low.includes('png')||low.includes('papua')||low.includes('port moresby')&&low.includes('news')) return await liveGoogleNews('Papua New Guinea');
+  if(low.includes('news')){ const m=q.match(/news (?:about|for|on)?\s*(.+)/i); return await liveGoogleNews(m?m[1].trim():'world'); }
+  if(low.includes('weather')) return await liveWeather();
+  if(low.includes('bitcoin')||low.includes('crypto')) return await liveCrypto();
+  if(low.includes('open youtube')){window.open('https://www.youtube.com','_blank'); return `Opening YouTube, ${TITLE}.`;}
+  if(low.includes('open google')){window.open('https://www.google.com','_blank'); return `Opening Google, ${TITLE}.`;}
+  if(low.includes('open maps')){window.open('https://www.google.com/maps','_blank'); return `Opening Maps, ${TITLE}.`;}
+  return await realTimeSearch(q);
 }
 async function ask(text){document.getElementById('q').value=text; await send();}
-async function send(){const inp=document.getElementById('q'); const q=inp.value.trim(); if(!q) return; add('user',q); inp.value=''; setStatus('B.I.C. is searching the live web…'); const r=await reply(q); add('bic',r); say(r); setStatus('Ready, '+TITLE+' — tap mic or type');}
+async function send(){const inp=document.getElementById('q'); const q=inp.value.trim(); if(!q) return; add('user',q); inp.value=''; setStatus('Searching FREE live web…'); const r=await reply(q); add('bic',r); say(r); setStatus('Ready, '+TITLE);}
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') send();});
-function listen(){ if(!hasSR){add('bic',`Voice listening is not available in this view, ${TITLE}. It is blocked inside Meta AI chat. Use typing here, or open in Chrome for voice.`); return;} try{const SR=window.SpeechRecognition||window.webkitSpeechRecognition; const rec=new SR(); rec.lang='en-US'; setStatus('Listening… speak now, '+TITLE); rec.onresult=e=>{const heard=e.results[0][0].transcript; document.getElementById('q').value=heard; send();}; rec.onerror=e=>{setStatus('Voice failed: '+(e.error||'blocked')+'. Typing still works, '+TITLE); add('bic',`Voice failed (${e.error}), ${TITLE}. This happens inside Meta AI chat. Typing still works — or open in Chrome for voice.`);}; rec.onend=()=>setStatus('Ready, '+TITLE); rec.start();}catch(e){add('bic',`Mic could not start, ${TITLE}. Allow mic in Chrome, or type instead.`);}}
-add('bic',`Good day. B.I.C. — Built-In Companion — online with live internet feed. How may I assist you, ${TITLE}?`);
-liveNews();
+function listen(){ if(!hasSR){add('bic',`Voice blocked in Meta AI chat, ${TITLE}. Use typing, or open in Chrome.`); return;} try{const SR=window.SpeechRecognition||window.webkitSpeechRecognition; const rec=new SR(); rec.lang='en-US'; setStatus('Listening…'); rec.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript; send();}; rec.onerror=e=>{add('bic',`Voice failed (${e.error}), ${TITLE}. Typing still works.`);}; rec.onend=()=>setStatus('Ready, '+TITLE); rec.start();}catch(e){add('bic',`Mic could not start, ${TITLE}.`);}}
+add('bic',`Good day. B.I.C. — Built-In Companion — online with FREE real-time internet. No key, no payment. How may I assist you, ${TITLE}?`);
+liveGoogleNews('Papua New Guinea');
 </script></body></html>
