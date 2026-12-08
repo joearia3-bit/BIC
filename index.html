@@ -1,5 +1,26 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B.I.C. — Built-In Companion</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#020a12">
 <style>
@@ -39,8 +60,6 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--tex
 .chips button.hot{background:#ffb020;color:#000;border-color:#ffb020;font-weight:800}
 .feed{display:grid;gap:10px}.feed a{color:var(--cyan);text-decoration:none}.feed .item{background:#0005;border:1px solid var(--line);border-radius:12px;padding:12px}
 .feed .item.pnghead{background:#1a1200;border-color:#ffb020}
-.mic{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:76px;height:76px;border-radius:50%;font-size:30px;box-shadow:0 0 30px var(--cyan);z-index:20}
-.mic.listening{background:#ffb020;box-shadow:0 0 30px #ffb020}
 small{color:var(--muted)}
 </style></head>
 <body>
@@ -49,11 +68,11 @@ small{color:var(--muted)}
   <div id="bootText">STARK SYSTEMS OFFLINE</div>
   <div id="bootSub">B.I.C. • BUILT-IN COMPANION</div>
   <div class="boot-bar"><div id="bootFill"></div></div>
-  <button id="bootBtn">⚡ POWER ON B.I.C.</button>
+  <div id="bootBtn" style="margin-top:24px;color:#7fb8cc;font-size:14px;letter-spacing:.15em;line-height:1.7">🎙️ NO BUTTON NEEDED<br><b style="color:#35e0ff;font-size:18px">Say: “Hey B.I.C. — Power On”</b><br>B.I.C. is listening for your voice…</div>
 </div>
 <header><h1>B.I.C.</h1><div class="sub">Built-In Companion • Port Moresby • Sir</div></header>
 <div class="wrap">
-<div class="core-wrap"><div id="core" class="core"><div class="core-inner">⚡</div></div><div style="margin-top:10px;color:#35e0ff;font-size:12px;letter-spacing:.3em">TAP CORE TO WAKE</div></div>
+<div class="core-wrap"><div id="core" class="core"><div class="core-inner">⚡</div></div><div style="margin-top:10px;color:#35e0ff;font-size:12px;letter-spacing:.3em">SAY “HEY B.I.C.” TO WAKE</div></div>
 <div id="inAppWarn" class="warn" style="display:none"></div>
 <div class="card"><span class="badge">● ONLINE</span> <span class="badge png">🇵🇬 PNG HOME</span> <span id="status">Ready, Sir</span><br><small id="diag">Checking...</small>
 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
@@ -79,16 +98,15 @@ small{color:var(--muted)}
 <button data-ask="Status report">Status Report</button>
 </div>
 <div class="row"><input id="q" type="text" placeholder="Type here, Sir… try Kumuls or Hunters" autocomplete="off"><button id="sendBtn">Send</button></div>
-<small>Tip: Tap mic, wait for yellow mic, THEN speak. B.I.C. will not listen while it is speaking - no echo.</small></div>
+<small>🎙️ Voice only, Sir. No buttons. Just say “Hey B.I.C.” then your command. B.I.C. will not listen while it is speaking - no echo.</small></div>
 <div class="card"><h2 style="margin:0">🇵🇬 PNG Home Feed — Port Moresby</h2><div id="live" class="feed" style="margin-top:10px"><div class="item">Loading PNG Home Feed...</div></div></div>
 <div class="card"><h2 style="margin:0">⚙️ Settings</h2>
 <label>Your title <input id="titleInput" type="text" value="Sir" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#000;color:#fff;border:1px solid var(--line);padding:0 10px"></label>
 </div>
 </div>
-<button class="mic" id="micBtn">🎤</button>
 <script>
 function logDebug(m){ try{ document.getElementById('debugBox').textContent='Debug: '+m+' | '+new Date().toLocaleTimeString(); }catch(e){} }
-logDebug('Script loaded OK - PNG v3');
+logDebug('Script loaded OK - PNG v5 VOICE ONLY');
 let TITLE='Sir';
 try{ TITLE=localStorage.getItem('bic_title')||'Sir'; document.getElementById('titleInput').value=TITLE; }catch(e){}
 try{ document.getElementById('titleInput').addEventListener('change',function(e){ TITLE=e.target.value||'Sir'; try{localStorage.setItem('bic_title',TITLE);}catch(err){} }); }catch(e){}
@@ -152,7 +170,7 @@ function runBoot(){
   setTimeout(function(){ core.classList.add('on'); fill.style.width='25%'; txt.textContent='POWER: 100%'; },300);
   setTimeout(function(){ fill.style.width='55%'; txt.textContent='LOADING A.I. CORE...'; },800);
   setTimeout(function(){ fill.style.width='80%'; txt.textContent='CONNECTING TO PORT MORESBY...'; },1400);
-  setTimeout(function(){ fill.style.width='100%'; typeText(txt,'HELLO SIR, I AM B.I.C.',55,function(){ sub.textContent='ALL SYSTEMS NOW FULLY OPERATIONAL • PNG HOME'; setTimeout(function(){ boot.classList.add('hidden'); btn.style.display='block'; if(!bootDone){ bootDone=true; var msg='Hello, Sir. I am B.I.C. All systems are now fully operational. Your PNG Home Feed is ready - Port Moresby weather, PNG news, Kumuls and Hunters. How may I assist you?'; add('bic',msg); say(msg); setStatus('At your service, Sir'); logDebug('Boot complete PNG v3'); setTimeout(function(){ loadPNGHome(); },300); } else { setStatus('At your service, Sir'); } },900); }); },2000);
+  setTimeout(function(){ fill.style.width='100%'; typeText(txt,'HELLO SIR, I AM B.I.C.',55,function(){ sub.textContent='ALL SYSTEMS NOW FULLY OPERATIONAL • PNG HOME'; setTimeout(function(){ boot.classList.add('hidden'); btn.style.display='block'; if(!bootDone){ bootDone=true; var msg='Hello, Sir. I am B.I.C. All systems are now fully operational. Your PNG Home Feed is ready - Port Moresby weather, PNG news, Kumuls and Hunters. How may I assist you?'; add('bic',msg); say(msg); setStatus('At your service, Sir'); logDebug('Boot complete PNG v3'); setTimeout(function(){ loadPNGHome(); },300); setTimeout(function(){ isBooting=false; startListening(); },1200); } else { setStatus('At your service, Sir'); } },900); }); },2000);
 }
 function wake(){ var t='Good day, Sir. All systems are now fully operational. At your service.'; add('bic',t); say(t); }
 function testVoice(){ say('At your service, Sir. Voice test successful.'); add('bic','Voice test spoken, Sir.'); }
@@ -173,18 +191,14 @@ function offlineReply(q){
   if(low.includes('how are you')) return 'Running at peak efficiency, Sir. Thank you for asking.';
   return null;
 }
-// ===== PNG HOME =====
 async function loadPNGHome(){
   live('<div class="item pnghead"><b>🇵🇬 PNG HOME FEED — Port Moresby • '+new Date().toLocaleString()+'</b><br>Loading weather, PNG news, Kumuls & Hunters...</div>');
-  // Weather first - fastest, most reliable
   try{
     var d=await getJSON('https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m');
     var c=d.current;
     appendLive('<div class="item pnghead"><b>🌤 Port Moresby Weather — LIVE</b><br>'+c.temperature_2m+'°C • Wind '+c.wind_speed_10m+' km/h • Humidity '+c.relative_humidity_2m+'%</div>');
   }catch(e){ appendLive('<div class="item"><b>Port Moresby Weather</b><br><a href="https://www.google.com/search?q=Port+Moresby+weather" target="_blank" rel="noopener">Check weather →</a></div>'); }
-  // PNG News
   await loadGoogleNewsIntoFeed('Papua New Guinea','🇵🇬 PNG News');
-  // Kumuls + Hunters headlines
   await loadGoogleNewsIntoFeed('PNG Kumuls','🏉 Kumuls');
   await loadGoogleNewsIntoFeed('PNG Hunters rugby league','🏉 Hunters');
 }
@@ -221,9 +235,132 @@ async function tryLiveFeed(){ await loadPNGHome(); }
 function cleanSource(s){ s=(s||'bbc').toString().trim().toLowerCase(); if(s.indexOf('cnn')!==-1||s.indexOf('us')!==-1) return 'cnn'; if(s.indexOf('bbc')!==-1||s.indexOf('british')!==-1) return 'bbc'; return 'bbc'; }
 async function liveNewsSource(rawSource){
   var source=cleanSource(rawSource);
-  var feeds={'bbc':'https://feeds.bbci.co.uk/news/world/rss.xml','bbc_asia':'https://feeds.bbci.co.uk/news/world/asia/rss.xml','cnn':'http://rss.cnn.com/rss/edition.rss','cnn_world':'http://rss.cnn.com/rss/edition_world.rss'};
+  var feeds={'bbc':'https://feeds.bbci.co.uk/news/world/rss.xml','cnn':'http://rss.cnn.com/rss/edition.rss'};
   var url=feeds[source]||feeds['bbc'];
+  var label = source==='cnn' ? '🇺🇸 US News — CNN' : '🇬🇧 British News — BBC';
+  live('<div class="item pnghead"><b>'+label+'</b><br>Loading latest headlines...</div>');
   try{
     var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(url);
     var r=await fetchWithTimeout(proxy,5000); var text=await r.text();
     var items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
+    if(!items.length) throw new Error('no news');
+    var html=items.map(function(m){
+      var title=(m[1].match(/<title>([\s\S]*?)<\/title>/)||['','News'])[1].replace(/<!\[CDATA\[|\]\]>/g,'');
+      var link=(m[1].match(/<link>([\s\S]*?)<\/link>/)||['','#'])[1].trim();
+      return '<div class="item"><b>'+title+'</b><br><a href="'+link+'" target="_blank" rel="noopener">Read story →</a></div>';
+    }).join('');
+    appendLive(html);
+    return label+' loaded below, Sir. Top 5 headlines.';
+  }catch(e){
+    appendLive('<div class="item"><b>'+label+'</b><br><a href="https://news.google.com/search?q='+(source==='cnn'?'CNN+news':'BBC+news')+'" target="_blank" rel="noopener">Open on Google News →</a></div>');
+    return label+' link below, Sir.';
+  }
+}
+async function askBIC(q){
+  q=(q||'').trim(); if(!q) return;
+  add('user',q);
+  document.getElementById('q').value='';
+  var low=q.toLowerCase();
+  var off=offlineReply(q);
+  if(off){ add('bic',off); say(off); return; }
+  setStatus('Working on it, Sir...');
+  try{
+    if(low.includes('png home')){ add('bic','Loading your PNG Home Feed, Sir.'); await loadPNGHome(); say('PNG Home Feed loaded, Sir.'); }
+    else if(low.includes('kumul')){ var r1=await liveKumuls(); add('bic',r1); say(r1); }
+    else if(low.includes('hunter')){ var r2=await liveHunters(); add('bic',r2); say(r2); }
+    else if(low.includes('british')||low.includes('bbc')){ var r3=await liveNewsSource('bbc'); add('bic',r3); say(r3); }
+    else if(low.includes('us news')||low.includes('cnn')||low.includes('america')){ var r4=await liveNewsSource('cnn'); add('bic',r4); say(r4); }
+    else if(low.includes('rugby')){ await loadGoogleNewsIntoFeed('rugby league live','🏉 Live Rugby'); add('bic','Live Rugby briefing below, Sir.'); say('Live Rugby briefing below, Sir.'); }
+    else if(low.includes('weather')){ await loadPNGHome(); add('bic','Port Moresby weather is at the top of your PNG Home Feed, Sir.'); say('Port Moresby weather is at the top of your feed, Sir.'); }
+    else if(low.includes('bitcoin')||low.includes('btc')){ try{ var b=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd'); var p=b.bitcoin.usd; var t='Bitcoin is $'+p.toLocaleString()+' US dollars, Sir.'; add('bic',t); say(t); }catch(e){ add('bic','Bitcoin feed is busy, Sir. Try again in a moment.'); } }
+    else { var fallback='Understood, Sir. I have loaded your PNG Home Feed with the latest headlines below. For live answers, try Kumuls, Hunters, British News, US News, Weather, or Bitcoin.'; add('bic',fallback); say(fallback); await loadPNGHome(); }
+  }catch(e){ add('bic','Apologies, Sir. That feed is busy. I have loaded your PNG Home Feed instead.'); try{ await loadPNGHome(); }catch(err){} }
+  setStatus('At your service, Sir');
+}
+
+// ===== VOICE ONLY - NO BUTTONS =====
+var isBooting=false;
+var wakeRec=null;
+function stopWakeListener(){ try{ if(wakeRec){ wakeRec.abort(); } }catch(e){} isListening=false; }
+function startListening(){
+  // COMMAND MODE - after boot. Listens for YOUR voice only.
+  // Must say B.I.C. so TV / other people / background noise is ignored.
+  if(inFrame||isMeta) return;
+  if(!hasSR) return;
+  if(isListening) return;
+  try{
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var rec=new SR(); window._rec=rec;
+    rec.lang='en-GB'; rec.interimResults=false; rec.maxAlternatives=1; rec.continuous=false;
+    rec.onstart=function(){ isListening=true; setStatus('🎙️ Listening for your voice, Sir...'); };
+    rec.onend=function(){
+      isListening=false;
+      if(!isSpeaking && bootDone){ setTimeout(function(){ if(!isSpeaking) startListening(); }, 400); }
+    };
+    rec.onerror=function(){ isListening=false; setTimeout(function(){ if(!isSpeaking && bootDone) startListening(); }, 800); };
+    rec.onresult=function(ev){
+      var t=(ev.results[0][0].transcript||'');
+      var low=t.toLowerCase();
+      if(low.includes('bic') || low.includes('b.i.c') || low.includes('b i c')){
+        var cleaned=t.replace(/hey\s*b\.?i\.?c\.?/i,'').replace(/b\.?i\.?c\.?/i,'').trim();
+        if(cleaned) askBIC(cleaned);
+        else { var h='Yes, Sir. I am listening.'; add('bic',h); say(h); }
+      } else { logDebug('Ignored background speech: '+t); }
+    };
+    rec.start();
+  }catch(e){ isListening=false; }
+}
+function startWakeListening(){
+  // WAKE MODE - before boot. Listens for "Hey B.I.C. Power On" / "Wake up" / "Power on"
+  // This is what replaces the POWER ON button.
+  if(inFrame||isMeta){
+    try{ document.getElementById('bootBtn').innerHTML='⚠️ Voice is blocked inside Meta AI chat.<br>Open this page in Chrome, Sir.<br>Then say: “Hey B.I.C. — Power On”'; }catch(e){}
+    return;
+  }
+  if(!hasSR){
+    try{ document.getElementById('bootBtn').innerHTML='⚠️ This browser cannot listen.<br>Open this page in Chrome, Sir.'; }catch(e){}
+    return;
+  }
+  if(bootDone || isBooting) return;
+  if(isListening) return;
+  try{
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    var rec=new SR(); wakeRec=rec; window._rec=rec;
+    rec.lang='en-GB'; rec.interimResults=false; rec.maxAlternatives=1; rec.continuous=false;
+    rec.onstart=function(){ isListening=true; try{ document.getElementById('bootBtn').innerHTML='🎙️ LISTENING…<br><b style="color:#35e0ff;font-size:18px">Say: “Hey B.I.C. — Power On”</b>'; }catch(e){} };
+    rec.onend=function(){
+      isListening=false;
+      // Keep listening until B.I.C. boots - this is the loop that replaces the button
+      if(!bootDone && !isBooting && !isSpeaking){ setTimeout(function(){ startWakeListening(); }, 400); }
+    };
+    rec.onerror=function(){ isListening=false; setTimeout(function(){ if(!bootDone && !isBooting) startWakeListening(); }, 800); };
+    rec.onresult=function(ev){
+      var t=(ev.results[0][0].transcript||'');
+      var low=t.toLowerCase();
+      var isWake = (low.includes('bic')||low.includes('b i c')||low.includes('power on')||low.includes('wake up')||low.includes('start bic')||low.includes('boot up'));
+      if(isWake && !bootDone && !isBooting){
+        isBooting=true;
+        stopWakeListener();
+        runBoot();
+      } else if(!isWake){
+        logDebug('Waiting for wake word, heard: '+t);
+      }
+    };
+    rec.start();
+  }catch(e){ isListening=false; }
+}
+// ===== FIX: WIRE UP ALL BUTTONS — THIS WAS MISSING =====
+document.getElementById('bootAgainBtn').addEventListener('click', function(){ bootDone=false; isBooting=false; runBoot(); });
+document.getElementById('wakeBtn').addEventListener('click', wake);
+document.getElementById('testBtn').addEventListener('click', function(){ testVoice(); loadPNGHome(); });
+document.getElementById('voiceBtn').addEventListener('click', testVoice);
+document.getElementById('chromeBtn').addEventListener('click', openInChrome);
+document.getElementById('sendBtn').addEventListener('click', function(){ askBIC(document.getElementById('q').value); });
+document.getElementById('q').addEventListener('keydown', function(e){ if(e.key==='Enter'){ askBIC(document.getElementById('q').value); } });
+document.querySelectorAll('[data-ask]').forEach(function(btn){ btn.addEventListener('click', function(){ askBIC(btn.getAttribute('data-ask')); }); });
+logDebug('Voice-only mode ON - No buttons - Say Hey B.I.C. Power On');
+// Start listening immediately - no click needed
+setTimeout(function(){ startWakeListening(); }, 800);
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+} 
