@@ -25,6 +25,7 @@ h1{margin:0;font-size:30px;letter-spacing:.25em;color:var(--cyan)}
 .core.speaking{animation:pulse .9s infinite}@keyframes pulse{50%{box-shadow:0 0 80px #fff,0 0 140px #35e0ff}}
 .card{background:#071a26;border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
 .badge{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:3px 10px;font-size:12px}
+.badge.png{background:#ffb020;color:#000;border-color:#ffb020}
 .warn{background:#2a1a00;border:1px solid var(--amber);border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
 .debug{background:#2a0008;border:1px solid var(--red);border-radius:12px;padding:10px;font-size:12px;white-space:pre-wrap}
 #chat{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0003}
@@ -35,7 +36,9 @@ h1{margin:0;font-size:30px;letter-spacing:.25em;color:var(--cyan)}
 button{min-height:48px;border-radius:12px;border:0;background:var(--cyan);color:#000;font-weight:800;padding:0 16px;cursor:pointer}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:36px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text)}
+.chips button.hot{background:#ffb020;color:#000;border-color:#ffb020;font-weight:800}
 .feed{display:grid;gap:10px}.feed a{color:var(--cyan);text-decoration:none}.feed .item{background:#0005;border:1px solid var(--line);border-radius:12px;padding:12px}
+.feed .item.pnghead{background:#1a1200;border-color:#ffb020}
 .mic{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:76px;height:76px;border-radius:50%;font-size:30px;box-shadow:0 0 30px var(--cyan);z-index:20}
 .mic.listening{background:#ffb020;box-shadow:0 0 30px #ffb020}
 small{color:var(--muted)}
@@ -48,11 +51,11 @@ small{color:var(--muted)}
   <div class="boot-bar"><div id="bootFill"></div></div>
   <button id="bootBtn">⚡ POWER ON B.I.C.</button>
 </div>
-<header><h1>B.I.C.</h1><div class="sub">Built-In Companion • Stark Systems Online • Sir</div></header>
+<header><h1>B.I.C.</h1><div class="sub">Built-In Companion • Port Moresby • Sir</div></header>
 <div class="wrap">
 <div class="core-wrap"><div id="core" class="core"><div class="core-inner">⚡</div></div><div style="margin-top:10px;color:#35e0ff;font-size:12px;letter-spacing:.3em">TAP CORE TO WAKE</div></div>
 <div id="inAppWarn" class="warn" style="display:none"></div>
-<div class="card"><span class="badge">● ONLINE</span> <span id="status">Ready, Sir</span><br><small id="diag">Checking...</small>
+<div class="card"><span class="badge">● ONLINE</span> <span class="badge png">🇵🇬 PNG HOME</span> <span id="status">Ready, Sir</span><br><small id="diag">Checking...</small>
 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
 <button id="wakeBtn">Wake B.I.C.</button>
 <button class="ghost" id="testBtn">🧪 TEST B.I.C.</button>
@@ -64,6 +67,9 @@ small{color:var(--muted)}
 </div>
 <div class="card"><h2 style="margin:0">Talk to B.I.C., Sir</h2><div id="chat"></div>
 <div class="chips">
+<button class="hot" data-ask="png home">🇵🇬 PNG Home</button>
+<button class="hot" data-ask="kumuls">🏉 Kumuls</button>
+<button class="hot" data-ask="hunters">🏉 Hunters</button>
 <button data-ask="Hello">Hello</button>
 <button data-ask="british news">British News</button>
 <button data-ask="us news">US News</button>
@@ -72,9 +78,9 @@ small{color:var(--muted)}
 <button data-ask="Bitcoin price">Bitcoin</button>
 <button data-ask="Status report">Status Report</button>
 </div>
-<div class="row"><input id="q" type="text" placeholder="Type here, Sir… then tap Send" autocomplete="off"><button id="sendBtn">Send</button></div>
+<div class="row"><input id="q" type="text" placeholder="Type here, Sir… try Kumuls or Hunters" autocomplete="off"><button id="sendBtn">Send</button></div>
 <small>Tip: Tap mic, wait for yellow mic, THEN speak. B.I.C. will not listen while it is speaking - no echo.</small></div>
-<div class="card"><h2 style="margin:0">🌐 Live Feed</h2><div id="live" class="feed" style="margin-top:10px"><div class="item">Feed loading...</div></div></div>
+<div class="card"><h2 style="margin:0">🇵🇬 PNG Home Feed — Port Moresby</h2><div id="live" class="feed" style="margin-top:10px"><div class="item">Loading PNG Home Feed...</div></div></div>
 <div class="card"><h2 style="margin:0">⚙️ Settings</h2>
 <label>Your title <input id="titleInput" type="text" value="Sir" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#000;color:#fff;border:1px solid var(--line);padding:0 10px"></label>
 </div>
@@ -82,7 +88,7 @@ small{color:var(--muted)}
 <button class="mic" id="micBtn">🎤</button>
 <script>
 function logDebug(m){ try{ document.getElementById('debugBox').textContent='Debug: '+m+' | '+new Date().toLocaleTimeString(); }catch(e){} }
-logDebug('Script loaded OK - v2 FIXED');
+logDebug('Script loaded OK - PNG v3');
 let TITLE='Sir';
 try{ TITLE=localStorage.getItem('bic_title')||'Sir'; document.getElementById('titleInput').value=TITLE; }catch(e){}
 try{ document.getElementById('titleInput').addEventListener('change',function(e){ TITLE=e.target.value||'Sir'; try{localStorage.setItem('bic_title',TITLE);}catch(err){} }); }catch(e){}
@@ -102,7 +108,6 @@ if(inFrame||isMeta){ try{ var w=document.getElementById('inAppWarn'); w.style.di
 function add(role,text){ try{ var d=document.createElement('div'); d.className='msg '+role; d.innerHTML='<b>'+(role==='bic'?'B.I.C.':'Sir')+'</b><br>'+text; chatEl.appendChild(d); chatEl.scrollTop=chatEl.scrollHeight; }catch(e){} }
 function setStatus(t){ try{ document.getElementById('status').textContent=t; }catch(e){} }
 function setCore(on){ try{ document.getElementById('core').classList.toggle('speaking',!!on); }catch(e){} }
-// FIX 7: preload voices
 try{ if(window.speechSynthesis){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){ speechSynthesis.getVoices(); }; } }catch(e){}
 function pickVoice(){ try{ var v=speechSynthesis.getVoices()||[]; return v.find(function(x){return /en-GB/i.test(x.lang)})||v.find(function(x){return /en/i.test(x.lang)})||null; }catch(e){ return null; } }
 function say(t){
@@ -139,191 +144,86 @@ function playBootSound(){
   }catch(e){}
 }
 function typeText(el,text,speed,done){ var i=0; el.textContent=''; var iv=setInterval(function(){ el.textContent=text.slice(0,i+1); i++; if(i>=text.length){ clearInterval(iv); if(done) done(); } },speed||55); }
-// FIX 5: boot button resets correctly, no double boot message
 function runBoot(){
   var boot=document.getElementById('boot'); var core=document.getElementById('bootCore'); var txt=document.getElementById('bootText'); var sub=document.getElementById('bootSub'); var fill=document.getElementById('bootFill'); var btn=document.getElementById('bootBtn');
   boot.classList.remove('hidden'); btn.style.display='none'; core.classList.remove('on'); fill.style.width='0%';
-  txt.textContent='INITIALIZING STARK SYSTEMS...'; sub.textContent='B.I.C. • BUILT-IN COMPANION';
+  txt.textContent='INITIALIZING STARK SYSTEMS...'; sub.textContent='B.I.C. • BUILT-IN COMPANION • PNG HOME';
   playBootSound();
   setTimeout(function(){ core.classList.add('on'); fill.style.width='25%'; txt.textContent='POWER: 100%'; },300);
   setTimeout(function(){ fill.style.width='55%'; txt.textContent='LOADING A.I. CORE...'; },800);
-  setTimeout(function(){ fill.style.width='80%'; txt.textContent='CONNECTING TO INTERNET...'; },1400);
-  setTimeout(function(){ fill.style.width='100%'; typeText(txt,'HELLO SIR, I AM B.I.C.',55,function(){ sub.textContent='ALL SYSTEMS NOW FULLY OPERATIONAL'; setTimeout(function(){ boot.classList.add('hidden'); btn.style.display='block'; if(!bootDone){ bootDone=true; var msg='Hello, Sir. I am B.I.C. All systems are now fully operational. How may I assist you?'; add('bic',msg); say(msg); setStatus('At your service, Sir'); logDebug('Boot complete v2'); setTimeout(function(){ tryLiveFeed(); },300); } else { setStatus('At your service, Sir'); } },900); }); },2000);
+  setTimeout(function(){ fill.style.width='80%'; txt.textContent='CONNECTING TO PORT MORESBY...'; },1400);
+  setTimeout(function(){ fill.style.width='100%'; typeText(txt,'HELLO SIR, I AM B.I.C.',55,function(){ sub.textContent='ALL SYSTEMS NOW FULLY OPERATIONAL • PNG HOME'; setTimeout(function(){ boot.classList.add('hidden'); btn.style.display='block'; if(!bootDone){ bootDone=true; var msg='Hello, Sir. I am B.I.C. All systems are now fully operational. Your PNG Home Feed is ready - Port Moresby weather, PNG news, Kumuls and Hunters. How may I assist you?'; add('bic',msg); say(msg); setStatus('At your service, Sir'); logDebug('Boot complete PNG v3'); setTimeout(function(){ loadPNGHome(); },300); } else { setStatus('At your service, Sir'); } },900); }); },2000);
 }
 function wake(){ var t='Good day, Sir. All systems are now fully operational. At your service.'; add('bic',t); say(t); }
 function testVoice(){ say('At your service, Sir. Voice test successful.'); add('bic','Voice test spoken, Sir.'); }
 function openInChrome(){ try{ window.open(location.href,'_blank'); }catch(e){} add('bic','To enable voice, Sir: tap Share → Open in Chrome → Allow Microphone.'); }
 function live(html){ try{ liveEl.innerHTML=html; }catch(e){} }
+function appendLive(html){ try{ liveEl.innerHTML+=html; }catch(e){} }
 async function fetchWithTimeout(url,ms){ ms=ms||4000; var ctrl=new AbortController(); var timer=setTimeout(function(){ ctrl.abort(); },ms); try{ var r=await fetch(url,{signal:ctrl.signal}); clearTimeout(timer); return r; }catch(e){ clearTimeout(timer); throw e; } }
 async function getJSON(url){ var r=await fetchWithTimeout(url,5000); if(!r.ok) throw new Error('Feed '+r.status); return r.json(); }
 function offlineReply(q){
   var low=q.toLowerCase().trim();
-  // FIX 6: exact match for hello, not substring
   if(low==='hello'||low==='hi'||low==='hey'||low==='hello bic'||low.startsWith('hello ')) return 'Good day, Sir. I trust you are well. All systems fully operational.';
   if(low.includes('thank')) return 'Always a pleasure, Sir.';
   if(low.includes('who are you')) return 'I am B.I.C., Sir. Built-In Companion.';
   if(low.includes('time')) return 'It is precisely '+new Date().toLocaleTimeString()+', Sir.';
   if(low.includes('date')) return 'Today is '+new Date().toDateString()+', Sir.';
   if(low.includes('joke')) return 'Very well, Sir. Why did the companion cross the road? To ensure you arrived safely on the other side, of course.';
-  if(low.includes('status')) return 'Status report, Sir: Power 100%. Internet: live. British, US, Rugby, Weather: nominal.';
+  if(low.includes('status')) return 'Status report, Sir: Power 100%. Internet: live. PNG Home, Kumuls, Hunters, British, US, Rugby, Weather: nominal.';
   if(low.includes('how are you')) return 'Running at peak efficiency, Sir. Thank you for asking.';
   return null;
 }
-async function tryLiveFeed(){
-  var r1=await liveNewsSource('bbc');
-  if(r1 && r1==='blocked'){ var r2=await liveNewsSource('cnn'); if(r2 && r2==='blocked'){ await liveGoogleNews('world'); } }
-}
-// FIX 1,2,3: clean source handling - trim, no spaces, correct name
-function cleanSource(s){ s=(s||'bbc').toString().trim().toLowerCase(); if(s.indexOf('cnn')!==-1||s.indexOf('us')!==-1) return 'cnn'; if(s.indexOf('bbc')!==-1||s.indexOf('british')!==-1) return 'bbc'; return 'bbc'; }
-async function liveNewsSource(rawSource){
-  var source=cleanSource(rawSource);
-  var feeds={'bbc':'https://feeds.bbci.co.uk/news/world/rss.xml','bbc_asia':'https://feeds.bbci.co.uk/news/world/asia/rss.xml','cnn':'http://rss.cnn.com/rss/edition.rss','cnn_world':'http://rss.cnn.com/rss/edition_world.rss'};
-  var url=feeds[source]||feeds['【entity-bbc¦canonical_name=BBC】'];
+// ===== PNG HOME =====
+async function loadPNGHome(){
+  live('<div class="item pnghead"><b>🇵🇬 PNG HOME FEED — Port Moresby • '+new Date().toLocaleString()+'</b><br>Loading weather, PNG news, Kumuls & Hunters...</div>');
+  // Weather first - fastest, most reliable
   try{
-    var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(url);
-    var r=await fetchWithTimeout(proxy,5000); var text=await r.text();
-    var items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
-    if(!items.length) throw new Error('no news');
-    var name=(source==='cnn')?'US News':'British News';
-    var html='<div class="item"><b>LIVE '+name+' - '+new Date().toLocaleString()+'</b></div>'+items.map(function(m){
-      var title=(m[1].match(/<title>([\s\S]*?)<\/title>/)||['','News'])[1].replace(/<!\[CDATA\[|\]\]>/g,'').trim();
-      var link=(m[1].match(/<link>([\s\S]*?)<\/link>/)||['','#'])[1].trim();
-      return '<div class="item"><b>'+title+'</b><br><a href="'+link+'" target="_blank" rel="noopener">Read story →</a></div>';
-    }).join('');
-    live(html); return 'Certainly, Sir. Live '+name+' headlines retrieved.';
-  }catch(e){
-    live('<div class="item"><b>Live Feed - Tap to Open</b><br>Feed proxy blocked on this network, Sir.<br><a href="https://www.bbc.com/news" target="_blank" rel="noopener">Open British News →</a><br><a href="https://www.cnn.com" target="_blank" rel="noopener">Open US News →</a><br><a href="https://news.google.com" target="_blank" rel="noopener">Open Google News →</a></div>');
-    return 'blocked';
-  }
+    var d=await getJSON('https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m');
+    var c=d.current;
+    appendLive('<div class="item pnghead"><b>🌤 Port Moresby Weather — LIVE</b><br>'+c.temperature_2m+'°C • Wind '+c.wind_speed_10m+' km/h • Humidity '+c.relative_humidity_2m+'%</div>');
+  }catch(e){ appendLive('<div class="item"><b>Port Moresby Weather</b><br><a href="https://www.google.com/search?q=Port+Moresby+weather" target="_blank" rel="noopener">Check weather →</a></div>'); }
+  // PNG News
+  await loadGoogleNewsIntoFeed('Papua New Guinea','🇵🇬 PNG News');
+  // Kumuls + Hunters headlines
+  await loadGoogleNewsIntoFeed('PNG Kumuls','🏉 Kumuls');
+  await loadGoogleNewsIntoFeed('PNG Hunters rugby league','🏉 Hunters');
 }
-async function liveGoogleNews(query){
-  query=query||'Papua New Guinea';
+async function loadGoogleNewsIntoFeed(query,label){
   try{
     var rss='https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-PG&gl=PG&ceid=PG:en';
     var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(rss);
     var r=await fetchWithTimeout(proxy,5000); var text=await r.text();
-    var items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
+    var items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,3);
     if(!items.length) throw new Error('no news');
-    var html=items.map(function(m){
+    var html='<div class="item"><b>'+label+'</b></div>'+items.map(function(m){
       var title=(m[1].match(/<title>([\s\S]*?)<\/title>/)||['','News'])[1].replace(/<!\[CDATA\[|\]\]>/g,'');
       var link=(m[1].match(/<link>([\s\S]*?)<\/link>/)||['','#'])[1].trim();
       return '<div class="item"><b>'+title+'</b><br><a href="'+link+'" target="_blank" rel="noopener">Read story →</a></div>';
     }).join('');
-    live(html); return 'Live briefing for '+query+' compiled, Sir.';
-  }catch(e){ return await liveNewsSource('bbc'); }
-}
-async function liveWeather(){
-  try{
-    var d=await getJSON('https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m');
-    var c=d.current;
-    live('<div class="item"><b>Live Weather — Port Moresby</b><br>'+c.temperature_2m+'°C • Wind '+c.wind_speed_10m+' km/h • Humidity '+c.relative_humidity_2m+'%</div>');
-    return 'Current conditions in Port Moresby, Sir: '+c.temperature_2m+' degrees.';
-  }catch(e){ return 'Weather feed unavailable in preview, Sir. Open in Chrome.'; }
-}
-async function liveCrypto(){
-  try{
-    var d=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');
-    live('<div class="item"><b>Live Crypto</b><br>Bitcoin $'+d.bitcoin.usd+' • Ethereum $'+d.ethereum.usd+' • Solana $'+d.solana.usd+'</div>');
-    return 'Live market data, Sir: Bitcoin at $'+d.bitcoin.usd+'.';
-  }catch(e){ return 'Crypto feed unavailable, Sir.'; }
-}
-async function liveRugby(){
-  try{
-    var espnUrl='https://site.api.espn.com/apis/site/v2/sports/rugby-league/nrl/scoreboard';
-    var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(espnUrl);
-    var r=await fetchWithTimeout(proxy,5000); var d=await r.json(); var games=d.events||[];
-    if(!games.length){ live('<div class="item"><b>Live Rugby - 【entity-NRL¦canonical_name=NRL】</b><br>No live games, Sir.<br><a href="https://www.espn.com/rugby-league/scoreboard" target="_blank" rel="noopener">Open 【entity-ESPN¦canonical_name=ESPN】 →</a></div>'); return 'No live fixtures, Sir.'; }
-    var html=games.slice(0,5).map(function(g){
-      var home=g.competitions[0].competitors[0]; var away=g.competitions[0].competitors[1];
-      return '<div class="item"><b>'+home.team.displayName+' '+(home.score||'0')+' - '+(away.score||'0')+' '+away.team.displayName+'</b></div>';
-    }).join('');
-    live('<div class="item"><b>LIVE RUGBY - 【entity-NRL¦canonical_name=NRL】</b></div>'+html);
-    return 'Live 【entity-NRL¦canonical_name=NRL】 scores below, Sir.';
-  }catch(e){ return 'Rugby feed blocked in preview, Sir.'; }
-}
-async function freeSearch(topic){
-  try{
-    var dd=await getJSON('https://api.duckduckgo.com/?q='+encodeURIComponent(topic)+'&format=json&no_html=1&skip_disambig=1');
-    var txt=dd.AbstractText||(dd.RelatedTopics&&dd.RelatedTopics[0]&&dd.RelatedTopics[0].Text)||'';
-    if(txt){ live('<div class="item"><b>'+topic+'</b><br>'+txt+'</div>'); return txt; }
-    throw new Error('no dd');
+    appendLive(html);
   }catch(e){
-    try{
-      var d=await getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(topic));
-      live('<div class="item"><b>'+d.title+'</b><br>'+(d.extract||'')+'</div>'); return d.extract||'Found it, Sir.';
-    }catch(e2){ return 'My apologies, Sir. No summary for '+topic+'.'; }
+    appendLive('<div class="item"><b>'+label+'</b><br><a href="https://news.google.com/search?q='+encodeURIComponent(query)+'&hl=en-PG&gl=PG&ceid=PG:en" target="_blank" rel="noopener">Open '+label+' on Google News →</a></div>');
   }
 }
-function isEcho(heard){
-  if(!heard) return false;
-  var h=heard.toLowerCase().trim();
-  if(isSpeaking) return true;
-  if(lastSpoken && h.length>5){
-    var words=h.split(/\s+/); var match=0; words.forEach(function(w){ if(lastSpoken.includes(w)) match++; });
-    if(match>=3 && h.includes('operational')) return true;
-    if(h.includes('i am b.i.c')||h.includes('how may i assist you')||h.includes('all systems are now fully operational')) return true;
-  }
-  return false;
+async function liveKumuls(){
+  live('<div class="item pnghead"><b>🏉 PNG Kumuls — LIVE</b><br>Searching latest Kumuls news, scores & fixtures...</div>');
+  await loadGoogleNewsIntoFeed('PNG Kumuls','🏉 Kumuls Latest');
+  await loadGoogleNewsIntoFeed('PNG Kumuls result score','🏉 Kumuls Score');
+  return 'Kumuls briefing below, Sir. Latest headlines, scores and fixtures from live news.';
 }
-async function reply(q){
+async function liveHunters(){
+  live('<div class="item pnghead"><b>🏉 PNG Hunters — LIVE</b><br>Searching latest Hunters news, scores & fixtures...</div>');
+  await loadGoogleNewsIntoFeed('PNG Hunters rugby league','🏉 Hunters Latest');
+  await loadGoogleNewsIntoFeed('PNG Hunters result score Queensland Cup','🏉 Hunters Score - Queensland Cup');
+  return 'Hunters briefing below, Sir. Latest headlines, Queensland Cup scores and fixtures.';
+}
+async function tryLiveFeed(){ await loadPNGHome(); }
+function cleanSource(s){ s=(s||'bbc').toString().trim().toLowerCase(); if(s.indexOf('cnn')!==-1||s.indexOf('us')!==-1) return 'cnn'; if(s.indexOf('bbc')!==-1||s.indexOf('british')!==-1) return 'bbc'; return 'bbc'; }
+async function liveNewsSource(rawSource){
+  var source=cleanSource(rawSource);
+  var feeds={'bbc':'https://feeds.bbci.co.uk/news/world/rss.xml','bbc_asia':'https://feeds.bbci.co.uk/news/world/asia/rss.xml','cnn':'http://rss.cnn.com/rss/edition.rss','cnn_world':'http://rss.cnn.com/rss/edition_world.rss'};
+  var url=feeds[source]||feeds['bbc'];
   try{
-    var low=q.toLowerCase().trim();
-    var off=offlineReply(q); if(off) return off;
-    if(low.includes('pokie')||low.includes('pokies')||low.includes('slot')||low.includes('will pay')) return 'I must be candid, Sir. Pokies use RNG. No one can predict which will pay.';
-    if(low.includes('rugby')||low.includes('nrl')||low.includes('scores')) return await liveRugby();
-    if(low.includes('who will win')) return 'I cannot determine a victor before full-time, Sir.';
-    // FIX 1: CNN detection - no leading space, handles "cnn", "cnn news", "us news"
-    if(low.includes('british')) return await liveNewsSource('bbc');
-    if(low.includes('cnn')||low.includes('us news')||low.includes('american news')) return await liveNewsSource('cnn');
-    if(low.includes('png')||low.includes('papua')) return await liveGoogleNews('Papua New Guinea');
-    if(low.includes('news')){ var m=q.match(/news (?:about|for|on)?\s*(.+)/i); return await liveGoogleNews(m?m[1].trim():'world'); }
-    if(low.includes('weather')) return await liveWeather();
-    if(low.includes('bitcoin')||low.includes('crypto')) return await liveCrypto();
-    if(low.includes('open youtube')){ window.open('https://www.youtube.com','_blank'); return 'Opening YouTube at once, Sir.'; }
-    if(low.includes('open google')){ window.open('https://www.google.com','_blank'); return 'Opening Google at once, Sir.'; }
-    if(low.includes('open maps')){ window.open('https://www.google.com/maps','_blank'); return 'Opening Maps at once, Sir.'; }
-    var s=await freeSearch(q); return 'I have consulted the live web, Sir. '+s;
-  }catch(e){ return 'My apologies, Sir. Error: '+e.message; }
-}
-async function send(){
-  try{
-    var inp=document.getElementById('q'); var q=inp.value.trim();
-    if(!q){ add('bic','I am listening, Sir. Type something and tap Send.'); return; }
-    if(isEcho(q)){ logDebug('Echo ignored: '+q); add('bic','Echo ignored, Sir - that was my own voice. Please speak again.'); inp.value=''; return; }
-    add('user',q); inp.value=''; setStatus('Working on it, Sir…');
-    var r=await reply(q); add('bic',r); say(r); setStatus('At your service, Sir');
-  }catch(e){ add('bic','Error, Sir: '+e.message); }
-}
-function ask(text){ try{ document.getElementById('q').value=text; send(); }catch(e){} }
-function listen(){
-  if(isSpeaking){ add('bic','One moment, Sir - let me finish speaking, then I will listen.'); return; }
-  if(!hasSR){ add('bic','My apologies, Sir. Voice blocked in Meta AI chat. Typing works. Open in Chrome for voice.'); return; }
-  try{
-    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    var rec=new SR(); window._rec=rec; rec.lang='en-GB'; rec.interimResults=false; rec.continuous=false;
-    isListening=true; document.getElementById('micBtn').classList.add('listening'); setStatus('Listening, Sir… speak now');
-    rec.onresult=function(e){
-      var heard=e.results[0][0].transcript; logDebug('Heard: '+heard);
-      if(isEcho(heard)){ add('bic','Echo ignored, Sir - that was my own voice.'); document.getElementById('q').value=''; }
-      else { document.getElementById('q').value=heard; send(); }
-    };
-    rec.onerror=function(e){ isListening=false; document.getElementById('micBtn').classList.remove('listening'); if(e.error!=='aborted') add('bic','Voice failed, Sir ('+e.error+'). Typing still works.'); };
-    rec.onend=function(){ isListening=false; document.getElementById('micBtn').classList.remove('listening'); setStatus('At your service, Sir'); };
-    rec.start();
-  }catch(e){ add('bic','Mic could not start, Sir. Allow mic in Chrome.'); }
-}
-try{
-  document.getElementById('sendBtn').addEventListener('click',send);
-  document.getElementById('wakeBtn').addEventListener('click',wake);
-  document.getElementById('voiceBtn').addEventListener('click',testVoice);
-  document.getElementById('chromeBtn').addEventListener('click',openInChrome);
-  document.getElementById('micBtn').addEventListener('click',listen);
-  document.getElementById('core').addEventListener('click',wake);
-  document.getElementById('bootBtn').addEventListener('click',runBoot);
-  document.getElementById('bootAgainBtn').addEventListener('click',runBoot);
-  document.getElementById('q').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); send(); } });
-  document.querySelectorAll('[data-ask]').forEach(function(b){ b.addEventListener('click',function(){ ask(b.getAttribute('data-ask')); }); });
-  document.getElementById('testBtn').addEventListener('click',function(){ add('bic','TEST PASSED, Sir. Buttons + text work.'); say('Test passed, Sir.'); });
-  logDebug('All buttons wired OK v2 - Tap POWER ON');
-}catch(e){ logDebug('Wiring error '+e.message); }
-</script></body></html>
+    var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(url);
+    var r=await fetchWithTimeout(proxy,5000); var text=await r.text();
+    var items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
