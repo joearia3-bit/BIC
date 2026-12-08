@@ -1,296 +1,346 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B.I.C. — Built-In Companion</title>
-<meta name="description" content="B.I.C. Jarvis-style HUD - Sir">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#020a12">
 <style>
-:root{--bg:#01060c;--panel:#04121e;--line:#0e3a52;--cyan:#35e0ff;--blue:#00a2ff;--text:#d6f6ff;--muted:#7fb8cc;--green:#5dffb0;--amber:#ffb020}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,162,255,.03) 3px 4px);z-index:1}
+:root{--bg:#01060c;--panel:#071a26;--line:#0e3a52;--cyan:#35e0ff;--text:#d6f6ff;--muted:#7fb8cc;--green:#5dffb0;--amber:#ffb020;--red:#ff5d7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
 header{position:sticky;top:0;background:#01060cf2;border-bottom:1px solid var(--line);padding:12px 16px;z-index:10;text-align:center}
-.wrap{max-width:920px;margin:0 auto;padding:12px 12px 120px;position:relative;z-index:2}
-h1{margin:0;font-size:30px;letter-spacing:.25em;color:var(--cyan);text-shadow:0 0 20px var(--cyan)}
-.sub{color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-/* ARC REACTOR */
-.core-wrap{display:flex;flex-direction:column;align-items:center;margin:16px 0 4px}
-.core{width:150px;height:150px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#eafcff 0%,#35e0ff 18%,#0077ff 45%,#020a12 78%);box-shadow:0 0 40px #35e0ff,0 0 90px #0077ff inset 0 0 30px #fff;cursor:pointer;transition:transform .2s}
-.core:active{transform:scale(.96)}
-.core:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--cyan);opacity:.6}
-.core:after{content:"";position:absolute;inset:-28px;border-radius:50%;border:1px dashed var(--cyan);opacity:.35;animation:spin 12s linear infinite}
+.wrap{max-width:920px;margin:0 auto;padding:12px 12px 120px}
+h1{margin:0;font-size:30px;letter-spacing:.25em;color:var(--cyan)}
+.sub{color:var(--muted);font-size:12px;letter-spacing:.2em}
+/* ===== BOOT SCREEN ===== */
+#boot{position:fixed;inset:0;background:#000;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#boot.hidden{display:none}
+.boot-core{width:180px;height:180px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff 0%,#35e0ff 20%,#0077ff 50%,#000 85%);box-shadow:0 0 20px #35e0ff;opacity:.15;transition:all 1.2s}
+.boot-core.on{opacity:1;box-shadow:0 0 60px #35e0ff,0 0 120px #0077ff}
+.boot-core:before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid var(--cyan);opacity:0}
+.boot-core.on:before{opacity:.7}
+.boot-core:after{content:"";position:absolute;inset:-36px;border-radius:50%;border:1px dashed var(--cyan);opacity:0}
+.boot-core.on:after{opacity:.4;animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.core.speaking{animation:pulse 0.9s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 40px #35e0ff,0 0 90px #0077ff}50%{box-shadow:0 0 80px #fff,0 0 140px #35e0ff}}
-.core-inner{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 20px #fff}
-.core-label{margin-top:14px;font-size:12px;letter-spacing:.3em;color:var(--cyan)}
-.core-sub{font-size:11px;color:var(--muted);letter-spacing:.15em}
-.card{background:linear-gradient(180deg,#071a26,#04121e);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 0 24px rgba(0,162,255,.12)}
+.boot-core-inner{width:70px;height:70px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+#bootText{margin-top:28px;font-size:22px;letter-spacing:.15em;color:var(--cyan);min-height:32px;text-shadow:0 0 16px var(--cyan)}
+#bootSub{margin-top:8px;font-size:12px;letter-spacing:.25em;color:var(--muted)}
+.boot-bar{width:220px;height:6px;background:#122;border-radius:999px;margin-top:20px;overflow:hidden}
+#bootFill{height:100%;width:0%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transition:width .4s}
+#bootBtn{margin-top:24px;min-height:52px;border-radius:12px;border:0;background:var(--cyan);color:#000;font-weight:800;padding:0 24px;font-size:16px;cursor:pointer}
+/* ===== MAIN ===== */
+.core-wrap{display:flex;flex-direction:column;align-items:center;margin:16px 0 4px}
+.core{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff 0%,#35e0ff 20%,#0077ff 50%,#020a12 80%);box-shadow:0 0 40px #35e0ff;cursor:pointer}
+.core-inner{width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.core.speaking{animation:pulse .9s infinite}@keyframes pulse{50%{box-shadow:0 0 80px #fff,0 0 140px #35e0ff}}
+.card{background:#071a26;border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
 .badge{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:3px 10px;font-size:12px}
-#chat{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;overflow-wrap:anywhere;font-size:15px}
+.warn{background:#2a1a00;border:1px solid var(--amber);border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
+.debug{background:#2a0008;border:1px solid var(--red);border-radius:12px;padding:10px;font-size:12px;white-space:pre-wrap}
+#chat{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0003}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.55;overflow-wrap:anywhere}
 .msg.bic{background:#062033;border:1px solid #0e3a52;align-self:flex-start;border-left:3px solid var(--cyan)}
 .msg.user{background:var(--cyan);color:#00121a;align-self:flex-end;font-weight:600}
-.msg b{letter-spacing:.08em}
-.row{display:flex;gap:8px;margin-top:10px}input[type=text]{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0008;color:#fff;padding:0 14px;font-size:16px}
+.row{display:flex;gap:8px;margin-top:10px}input[type=text]{flex:1;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#000;color:#fff;padding:0 14px;font-size:16px}
 button{min-height:48px;border-radius:12px;border:0;background:var(--cyan);color:#000;font-weight:800;padding:0 16px;cursor:pointer}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:36px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{min-height:36px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--text)}
 .feed{display:grid;gap:10px}.feed a{color:var(--cyan);text-decoration:none}.feed .item{background:#0005;border:1px solid var(--line);border-radius:12px;padding:12px}
 .mic{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:76px;height:76px;border-radius:50%;font-size:30px;box-shadow:0 0 30px var(--cyan);z-index:20}
 small{color:var(--muted)}
-.hud-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hud-row div{flex:1;min-width:110px;background:#0005;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px}
-.hud-row b{display:block;font-size:16px;color:var(--cyan)}
 </style></head>
 <body>
+
+<!-- ===== JARVIS BOOT-UP SCREEN ===== -->
+<div id="boot">
+  <div id="bootCore" class="boot-core"><div class="boot-core-inner">⚡</div></div>
+  <div id="bootText">STARK SYSTEMS OFFLINE</div>
+  <div id="bootSub">B.I.C. • BUILT-IN COMPANION</div>
+  <div class="boot-bar"><div id="bootFill"></div></div>
+  <button id="bootBtn">⚡ POWER ON B.I.C.</button>
+  <div style="margin-top:12px;font-size:11px;color:#7fb8cc">Tap POWER ON - sound needs one tap on phones</div>
+</div>
+
 <header><h1>B.I.C.</h1><div class="sub">Built-In Companion • Stark Systems Online • Sir</div></header>
 <div class="wrap">
+<div class="core-wrap"><div id="core" class="core"><div class="core-inner">⚡</div></div><div style="margin-top:10px;color:#35e0ff;font-size:12px;letter-spacing:.3em">TAP CORE TO WAKE</div></div>
 
-<div class="core-wrap">
-<div id="core" class="core" onclick="wake()"><div class="core-inner">⚡</div></div>
-<div class="core-label" id="coreLabel">TAP CORE TO WAKE</div>
-<div class="core-sub" id="coreSub">Systems nominal • Power 100% • Internet: LIVE</div>
+<div id="inAppWarn" class="warn" style="display:none"></div>
+<div class="card"><span class="badge">● ONLINE</span> <span id="status">Ready, Sir</span><br><small id="diag">Checking...</small>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+<button id="wakeBtn">Wake B.I.C.</button>
+<button class="ghost" id="testBtn">🧪 TEST B.I.C.</button>
+<button class="ghost" id="voiceBtn">🔊 Test Voice</button>
+<button class="ghost" id="bootAgainBtn">🔄 Replay Boot-Up</button>
+<button class="ghost" id="chromeBtn">Open in Chrome</button>
 </div>
-
-<div class="card" style="text-align:center"><span class="badge">● ONLINE</span> <span id="status">At your service, Sir</span><br><small id="diag"></small>
-<div class="hud-row">
-<div><b id="hudTime">--:--</b>LOCAL TIME</div>
-<div><b id="hudTemp">--°C</b>PORT MORESBY</div>
-<div><b id="hudPower">100%</b>ARC REACTOR</div>
+<div id="debugBox" class="debug" style="margin-top:10px">Debug: starting...</div>
 </div>
-<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-<button onclick="wake()">Wake B.I.C.</button>
-<button class="ghost" onclick="testVoice()">🔊 Test Voice</button>
-<button class="ghost" onclick="openInChrome()">Open in Chrome</button>
-</div></div>
 
 <div class="card"><h2 style="margin:0">Talk to B.I.C., Sir</h2><div id="chat"></div>
 <div class="chips">
-<button onclick="ask('Hello')">Hello</button>
-<button onclick="ask('【entity-BBC¦canonical_name=BBC】 news')">【entity-BBC¦canonical_name=BBC】 News</button>
-<button onclick="ask('【entity-CNN¦canonical_name=CNN】 news')">【entity-CNN¦canonical_name=CNN】 News</button>
-<button onclick="ask('Live rugby')">Live Rugby</button>
-<button onclick="ask('Weather in Port Moresby')">Weather</button>
-<button onclick="ask('Bitcoin price')">Bitcoin</button>
-<button onclick="ask('Status report')">Status Report</button>
-<button onclick="ask('Tell me a joke')">Joke</button>
+<button data-ask="Hello">Hello</button>
+<button data-ask=" 【entity-BBC news¦canonical_name=BBC News】"> 【entity-BBC News¦canonical_name=BBC News】</button>
+<button data-ask=" 【entity-CNN¦canonical_name=CNN】 news"> 【entity-CNN¦canonical_name=CNN】 News</button>
+<button data-ask="Live rugby">Live Rugby</button>
+<button data-ask="Weather in Port Moresby">Weather</button>
+<button data-ask="Bitcoin price">Bitcoin</button>
+<button data-ask="Status report">Status Report</button>
 </div>
-<div class="row"><input id="q" type="text" placeholder="Speak to me, Sir…"><button onclick="send()">Send</button></div>
-<small>J.A.R.V.I.S.-style: calm, precise, British. Free sources: 【entity-BBC¦canonical_name=BBC】 • 【entity-CNN¦canonical_name=CNN】 • Rugby • Open-Meteo • CoinGecko • DuckDuckGo</small></div>
+<div class="row"><input id="q" type="text" placeholder="Type here, Sir… then tap Send" autocomplete="off"><button id="sendBtn">Send</button></div></div>
 
-<div class="card"><h2 style="margin:0">🌐 Live Feed</h2><div id="live" class="feed" style="margin-top:10px"></div></div>
-
-<div class="card"><h2 style="margin:0">⚙️ Stark Settings</h2>
-<label>Your title <input id="titleInput" type="text" value="Sir" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label><br><br>
-<label>Voice <select id="voiceSelect" style="width:100%;min-height:44px;border-radius:10px;background:#000;color:#fff;border:1px solid var(--line);padding:0 10px"><option value="british">British - Jarvis style (if available)</option><option value="default">Phone Default</option></select></label><br><br>
-<label>Optional FREE Tavily Key <input id="searchKey" type="password" placeholder="Leave empty - works without it" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#0006;color:#fff;border:1px solid var(--line);padding:0 10px"></label>
+<div class="card"><h2 style="margin:0">🌐 Live Feed</h2><div id="live" class="feed" style="margin-top:10px"><div class="item">Feed loading...</div></div></div>
+<div class="card"><h2 style="margin:0">⚙️ Settings</h2>
+<label>Your title <input id="titleInput" type="text" value="Sir" style="width:100%;margin-top:6px;min-height:44px;border-radius:10px;background:#000;color:#fff;border:1px solid var(--line);padding:0 10px"></label>
 </div>
 </div>
-<button class="mic" onclick="listen()">🎤</button>
+<button class="mic" id="micBtn">🎤</button>
 <script>
-let TITLE = localStorage.getItem('bic_title')||'Sir';
-document.getElementById('titleInput').value=TITLE;
-document.getElementById('titleInput').onchange=e=>{TITLE=e.target.value||'Sir';localStorage.setItem('bic_title',TITLE);};
-let SEARCH_KEY = localStorage.getItem('bic_search_key')||'';
-document.getElementById('searchKey').value=SEARCH_KEY;
-document.getElementById('searchKey').onchange=e=>{SEARCH_KEY=e.target.value;localStorage.setItem('bic_search_key',SEARCH_KEY);};
+function logDebug(msg){ try{ var el=document.getElementById('debugBox'); if(el) el.textContent='Debug: '+msg+' | '+new Date().toLocaleTimeString(); }catch(e){} }
+logDebug('Script loaded OK');
+let TITLE='Sir';
+try{ TITLE=localStorage.getItem('bic_title')||'Sir'; document.getElementById('titleInput').value=TITLE; }catch(e){}
+try{ document.getElementById('titleInput').addEventListener('change',function(e){ TITLE=e.target.value||'Sir'; try{localStorage.setItem('bic_title',TITLE);}catch(err){} }); }catch(e){}
 
-const chatEl=document.getElementById('chat'), liveEl=document.getElementById('live');
-const coreEl=document.getElementById('core');
-const inFrame = window.self!==window.top;
-const ua=navigator.userAgent||'';
-const isMeta = /FBAN|FBAV|Instagram|Meta/i.test(ua);
-const hasSR = !!(window.SpeechRecognition||window.webkitSpeechRecognition);
-const hasTTS = !!window.speechSynthesis;
-document.getElementById('diag').textContent = `Voice: ${hasTTS?'READY':'NOT AVAILABLE'} • Listening: ${hasSR?'READY':'BLOCKED IN META AI'} • Secure: ${location.protocol==='https:'?'YES':'NO'}`;
-if(inFrame||isMeta){const w=document.getElementById('inAppWarn'); if(w){w.style.display='block'; w.innerHTML='<b>Inside Meta AI chat, Sir.</b> The microphone is restricted by the chat app itself. Typing works here. For voice, tap <b>Open in Chrome</b>.';}}
+var chatEl=document.getElementById('chat');
+var liveEl=document.getElementById('live');
+var inFrame=false; try{ inFrame=window.self!==window.top; }catch(e){ inFrame=true; }
+var ua=navigator.userAgent||'';
+var isMeta=/FBAN|FBAV|Instagram|Meta/i.test(ua);
+var hasSR=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+var hasTTS=!!window.speechSynthesis;
+var booted=false;
 
-function setCoreSpeaking(on){
-  coreEl.classList.toggle('speaking', !!on);
-  document.getElementById('coreLabel').textContent = on ? 'B.I.C. SPEAKING…' : 'B.I.C. ONLINE';
-  if(!on) document.getElementById('coreSub').textContent = 'Systems nominal • Power 100% • Internet: LIVE';
-}
+try{
+  document.getElementById('diag').textContent='Voice: '+(hasTTS?'YES':'NO')+' • Listening: '+(hasSR?'YES':'NO')+' • In Meta AI: '+((inFrame||isMeta)?'YES - MIC BLOCKED':'NO');
+  logDebug('Diag OK');
+}catch(e){ logDebug('Diag error '+e.message); }
+if(inFrame||isMeta){ try{ var w=document.getElementById('inAppWarn'); w.style.display='block'; w.innerHTML='<b>Inside Meta AI chat, Sir.</b> Mic blocked by chat app. Typing works. For voice, tap <b>Open in Chrome</b>.'; }catch(e){} }
+
 function add(role,text){
-  const d=document.createElement('div'); d.className='msg '+role;
-  d.innerHTML=`<b>${role==='bic'?'B.I.C.':'Sir'}</b><br>${text}`;
-  chatEl.appendChild(d); chatEl.scrollTop=chatEl.scrollHeight;
+  try{ var d=document.createElement('div'); d.className='msg '+role; d.innerHTML='<b>'+(role==='bic'?'B.I.C.':'Sir')+'</b><br>'+text; chatEl.appendChild(d); chatEl.scrollTop=chatEl.scrollHeight; }catch(e){ logDebug('add error '+e.message); }
 }
-// ===== JARVIS-STYLE VOICE - British, calm, lower pitch, slower =====
-function pickJarvisVoice(){
-  try{
-    const voices = speechSynthesis.getVoices() || [];
-    // Prefer British English male voices - closest to Jarvis
-    const pref = voices.find(v=>/en-GB/i.test(v.lang) && /male|daniel|george|james|brian/i.test(v.name)) ||
-                 voices.find(v=>/en-GB/i.test(v.lang)) ||
-                 voices.find(v=>/en-US/i.test(v.lang) && /male|guy|davis|aaron/i.test(v.name)) ||
-                 voices.find(v=>/en/i.test(v.lang));
-    return pref || null;
-  }catch(e){ return null; }
-}
+function setStatus(t){ try{ document.getElementById('status').textContent=t; }catch(e){} }
+function setCore(on){ try{ document.getElementById('core').classList.toggle('speaking',!!on); }catch(e){} }
+function pickVoice(){ try{ var v=speechSynthesis.getVoices()||[]; return v.find(function(x){return /en-GB/i.test(x.lang)})||v.find(function(x){return /en/i.test(x.lang)})||null; }catch(e){ return null; } }
 function say(t){
   try{
     if(!window.speechSynthesis) return;
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(t);
-    const v=pickJarvisVoice(); if(v) u.voice=v;
-    u.lang = v ? v.lang : 'en-GB';
-    u.rate = 0.92; // Jarvis: calm, deliberate
-    u.pitch = 0.72; // Jarvis: lower, deeper
-    u.volume = 1;
-    setCoreSpeaking(true);
-    u.onend=()=>setCoreSpeaking(false);
-    u.onerror=()=>setCoreSpeaking(false);
-    speechSynthesis.speak(u);
-    // Safety: stop glow after 8s
-    setTimeout(()=>setCoreSpeaking(false), 8000);
-  }catch(e){ setCoreSpeaking(false); }
+    var u=new SpeechSynthesisUtterance(t); var v=pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } else { u.lang='en-GB'; }
+    u.rate=0.92; u.pitch=0.72; setCore(true);
+    u.onend=function(){ setCore(false); }; u.onerror=function(){ setCore(false); };
+    speechSynthesis.speak(u); setTimeout(function(){ setCore(false); },8000);
+  }catch(e){ setCore(false); }
 }
-function setStatus(t){document.getElementById('status').textContent=t;}
-function wake(){
-  const t=`Good day, Sir. All systems are now fully operational. At your service. How may I assist you?`;
-  add('bic',t); say(t);
-}
-function testVoice(){ say('At your service, Sir. All Stark systems are now fully operational.'); add('bic','Voice test complete, Sir. Did that sound suitably Jarvis-like?'); }
-function openInChrome(){try{window.open(location.href,'_blank');}catch(e){} add('bic','To enable voice, Sir: tap Share → Open in Chrome → Allow Microphone. I shall await your command there.');}
-function live(html){liveEl.innerHTML=html;}
-async function getJSON(url){const r=await fetch(url); if(!r.ok) throw new Error('Feed failed'); return r.json();}
-function updateHUD(){
-  document.getElementById('hudTime').textContent = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-}
-setInterval(updateHUD, 1000); updateHUD();
 
-// ===== 【entity-BBC¦canonical_name=BBC】 + 【entity-CNN¦canonical_name=CNN】 FREE =====
-async function liveNewsSource(source='【entity-bbc¦canonical_name=BBC】'){
-  const feeds={【entity-bbc¦canonical_name=BBC】:'https://feeds.bbci.co.uk/news/world/rss.xml',bbc_asia:'https://feeds.bbci.co.uk/news/world/asia/rss.xml',cnn:'http://rss.cnn.com/rss/edition.rss',cnn_world:'http://rss.cnn.com/rss/edition_world.rss'};
-  const url=feeds[source]||feeds. bbc;
+// ===== JARVIS BOOT-UP SOUND - Synthesized, no file needed =====
+let audioCtx=null;
+function playBootSound(){
   try{
-    const proxy=`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
-    const r=await fetch(proxy); const text=await r.text();
-    const items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,6);
-    if(!items.length) throw new Error('no news');
-    const name=source.includes('cnn')?'CNN':'BBC';
-    const html=`<div class="item"><b>📺 LIVE ${name.toUpperCase()} - ${new Date().toLocaleString()}</b></div>`+items.map(m=>{
-      const title=(m[1].match(/<title>([\s\S]*?)<\/title>/)?.[1]||'News').replace(/<!\[CDATA\[|\]\]>/g,'').trim();
-      const link=(m[1].match(/<link>([\s\S]*?)<\/link>/)?.[1]||'#').trim();
-      const desc=(m[1].match(/<description>([\s\S]*?)<\/description>/)?.[1]||'').replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,'').slice(0,180);
-      const date=(m[1].match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]||'').slice(0,25);
-      return `<div class="item"><b>${title}</b><br><small>${date} • ${name}</small><br>${desc}...<br><a href="${link}" target="_blank" rel="noopener">Read on ${name} →</a></div>`;
-    }).join('');
-    live(html);
-    const first=items[0][1].match(/<title>([\s\S]*?)<\/title>/)?.[1]?.replace(/<!\[CDATA\[|\]\]>/g,'')||'news';
-    return `Certainly, Sir. Live ${name} headlines retrieved. Top story: ${first}. Full briefing in the Live Feed below.`;
-  }catch(e){ return `My apologies, Sir. The ${source.toUpperCase()} feed is blocked in this preview. Open in Chrome and I shall fetch it at once.`; }
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var now=audioCtx.currentTime;
+    // 1. Low power hum
+    var osc1=audioCtx.createOscillator(); var g1=audioCtx.createGain();
+    osc1.type='sine'; osc1.frequency.setValueAtTime(55,now); osc1.frequency.linearRampToValueAtTime(110,now+1.2);
+    g1.gain.setValueAtTime(0.0001,now); g1.gain.exponentialRampToValueAtTime(0.12,now+0.3); g1.gain.exponentialRampToValueAtTime(0.0001,now+1.8);
+    osc1.connect(g1); g1.connect(audioCtx.destination); osc1.start(now); osc1.stop(now+1.8);
+    // 2. Rising Jarvis chime - 3 notes
+    [440,554,880].forEach(function(freq,i){
+      var o=audioCtx.createOscillator(); var g=audioCtx.createGain();
+      var t=now+0.4+i*0.35;
+      o.type='sine'; o.frequency.setValueAtTime(freq,t);
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.15,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+0.9);
+      o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+0.9);
+    });
+    // 3. Final power ping
+    var o2=audioCtx.createOscillator(); var g2=audioCtx.createGain();
+    var t2=now+1.6; o2.type='triangle'; o2.frequency.setValueAtTime(1320,t2);
+    g2.gain.setValueAtTime(0.0001,t2); g2.gain.exponentialRampToValueAtTime(0.18,t2+0.03); g2.gain.exponentialRampToValueAtTime(0.0001,t2+1.0);
+    o2.connect(g2); g2.connect(audioCtx.destination); o2.start(t2); o2.stop(t2+1.0);
+  }catch(e){ logDebug('Boot sound blocked: '+e.message); }
 }
-async function liveGoogleNews(query='Papua New Guinea'){
+function typeText(el, text, speed, done){
+  var i=0; el.textContent='';
+  var iv=setInterval(function(){
+    el.textContent=text.slice(0,i+1); i++;
+    if(i>=text.length){ clearInterval(iv); if(done) done(); }
+  }, speed||55);
+}
+function runBoot(){
+  var boot=document.getElementById('boot');
+  var core=document.getElementById('bootCore');
+  var txt=document.getElementById('bootText');
+  var sub=document.getElementById('bootSub');
+  var fill=document.getElementById('bootFill');
+  var btn=document.getElementById('bootBtn');
+  boot.classList.remove('hidden');
+  btn.style.display='none';
+  core.classList.remove('on'); fill.style.width='0%';
+  txt.textContent='INITIALIZING STARK SYSTEMS...';
+  sub.textContent='B.I.C. • BUILT-IN COMPANION';
+  playBootSound();
+  setTimeout(function(){ core.classList.add('on'); fill.style.width='25%'; txt.textContent='POWER: 100%'; },300);
+  setTimeout(function(){ fill.style.width='55%'; txt.textContent='LOADING A.I. CORE...'; },800);
+  setTimeout(function(){ fill.style.width='80%'; txt.textContent='CONNECTING TO INTERNET...'; },1400);
+  setTimeout(function(){
+    fill.style.width='100%';
+    typeText(txt,'HELLO SIR, I AM B.I.C.',55,function(){
+      sub.textContent='ALL SYSTEMS NOW FULLY OPERATIONAL';
+      setTimeout(function(){
+        boot.classList.add('hidden');
+        booted=true;
+        var msg='Hello, Sir. I am B.I.C. All systems are now fully operational. How may I assist you?';
+        add('bic',msg); say(msg); setStatus('At your service, Sir');
+        logDebug('Boot complete');
+        setTimeout(function(){ liveNewsSource('bbc').catch(function(){}); },300);
+      },900);
+    });
+  },2000);
+}
+function wake(){ var t='Good day, Sir. All systems are now fully operational. At your service.'; add('bic',t); say(t); }
+function testVoice(){ say('At your service, Sir. Voice test successful.'); add('bic','Voice test spoken, Sir.'); }
+function openInChrome(){ try{ window.open(location.href,'_blank'); }catch(e){} add('bic','To enable voice, Sir: tap Share → Open in Chrome → Allow Microphone.'); }
+function live(html){ try{ liveEl.innerHTML=html; }catch(e){} }
+async function getJSON(url){ var r=await fetch(url); if(!r.ok) throw new Error('Feed '+r.status); return r.json(); }
+function offlineReply(q){
+  var low=q.toLowerCase();
+  if(low.includes('hello')||low==='hi'||low.includes('hey')) return 'Good day, Sir. I trust you are well. All systems fully operational.';
+  if(low.includes('thank')) return 'Always a pleasure, Sir.';
+  if(low.includes('who are you')) return 'I am B.I.C., Sir. Built-In Companion. Your personal Stark-style intelligence.';
+  if(low.includes('time')) return 'It is precisely '+new Date().toLocaleTimeString()+', Sir.';
+  if(low.includes('date')) return 'Today is '+new Date().toDateString()+', Sir.';
+  if(low.includes('joke')) return 'Very well, Sir. Why did the companion cross the road? To ensure you arrived safely on the other side, of course.';
+  if(low.includes('status')) return 'Status report, Sir: Power 100%. Internet: live. BBC, 【entity-CNN¦canonical_name=CNN】, Rugby, Weather: nominal. At your service.';
+  if(low.includes('how are you')) return 'Running at peak efficiency, Sir. Thank you for asking.';
+  return null;
+}
+async function liveNewsSource(source){
+  source=source||'bbc';
+  var feeds={bbc:'https://feeds.bbci.co.uk/news/world/rss.xml',bbc_asia:'https://feeds.bbci.co.uk/news/world/asia/rss.xml', cnn:'http://rss.cnn.com/rss/edition.rss',cnn_world:'http://rss.cnn.com/rss/edition_world.rss'};
+  var url=feeds[source]||feeds. bbc;
   try{
-    const rss=`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-PG&gl=PG&ceid=PG:en`;
-    const proxy=`https://api.allorigins.win/raw?url=${encodeURIComponent(rss)}`;
-    const r=await fetch(proxy); const text=await r.text();
-    const items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
+    var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(url);
+    var r=await fetch(proxy); var text=await r.text();
+    var items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
     if(!items.length) throw new Error('no news');
-    const html=items.map(m=>{
-      const title=(m[1].match(/<title>([\s\S]*?)<\/title>/)?.[1]||'News').replace(/<!\[CDATA\[|\]\]>/g,'');
-      const link=(m[1].match(/<link>([\s\S]*?)<\/link>/)?.[1]||'#').trim();
-      return `<div class="item"><b>📰 ${title}</b><br><a href="${link}" target="_blank" rel="noopener">Read story →</a></div>`;
+    var name=source.includes(' cnn')?' CNN':'BBC';
+    var html='<div class="item"><b>LIVE '+name+' - '+new Date().toLocaleString()+'</b></div>'+items.map(function(m){
+      var title=(m[1].match(/<title>([\s\S]*?)<\/title>/)||['','News'])[1].replace(/<!\[CDATA\[|\]\]>/g,'').trim();
+      var link=(m[1].match(/<link>([\s\S]*?)<\/link>/)||['','#'])[1].trim();
+      return '<div class="item"><b>'+title+'</b><br><a href="'+link+'" target="_blank" rel="noopener">Read on '+name+' →</a></div>';
     }).join('');
-    live(html); return `Live briefing for ${query} compiled, Sir.`;
+    live(html); return 'Certainly, Sir. Live '+name+' headlines retrieved.';
+  }catch(e){ return 'My apologies, Sir. The '+source.toUpperCase()+' feed is blocked in this preview. Open in Chrome.'; }
+}
+async function liveGoogleNews(query){
+  query=query||'Papua New Guinea';
+  try{
+    var rss='https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-PG&gl=PG&ceid=PG:en';
+    var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(rss);
+    var r=await fetch(proxy); var text=await r.text();
+    var items=[...text.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0,5);
+    if(!items.length) throw new Error('no news');
+    var html=items.map(function(m){
+      var title=(m[1].match(/<title>([\s\S]*?)<\/title>/)||['','News'])[1].replace(/<!\[CDATA\[|\]\]>/g,'');
+      var link=(m[1].match(/<link>([\s\S]*?)<\/link>/)||['','#'])[1].trim();
+      return '<div class="item"><b>'+title+'</b><br><a href="'+link+'" target="_blank" rel="noopener">Read story →</a></div>';
+    }).join('');
+    live(html); return 'Live briefing for '+query+' compiled, Sir.';
   }catch(e){ return await liveNewsSource('bbc'); }
 }
-async function liveWeather(city='Port Moresby'){
+async function liveWeather(){
   try{
-    const d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m`);
-    const c=d.current; document.getElementById('hudTemp').textContent=c.temperature_2m+'°C';
-    live(`<div class="item"><b>🌦️ Live Weather — ${city}</b><br>${c.temperature_2m}°C • Wind ${c.wind_speed_10m} km/h • Humidity ${c.relative_humidity_2m}%<br><small>Open-Meteo FREE, live</small></div>`);
-    return `Current conditions in ${city}, Sir: ${c.temperature_2m} degrees, wind ${c.wind_speed_10m} kilometres per hour, humidity ${c.relative_humidity_2m} percent. Shall I monitor for changes?`;
-  }catch(e){ return `My apologies, Sir. The weather feed is unavailable in this preview.`; }
+    var d=await getJSON('https://api.open-meteo.com/v1/forecast?latitude=-9.47&longitude=147.15&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m');
+    var c=d.current;
+    live('<div class="item"><b>Live Weather — Port Moresby</b><br>'+c.temperature_2m+'°C • Wind '+c.wind_speed_10m+' km/h • Humidity '+c.relative_humidity_2m+'%</div>');
+    return 'Current conditions in Port Moresby, Sir: '+c.temperature_2m+' degrees.';
+  }catch(e){ return 'Weather feed unavailable in preview, Sir. Open in Chrome.'; }
 }
 async function liveCrypto(){
   try{
-    const d=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');
-    live(`<div class="item"><b>₿ Live Crypto</b><br>Bitcoin $${d.bitcoin.usd} • Ethereum $${d.ethereum.usd} • Solana $${d.solana.usd}</div>`);
-    return `Live market data, Sir: Bitcoin at $${d.bitcoin.usd}, Ethereum at $${d.ethereum.usd}. I recommend caution with any speculative ventures.`;
-  }catch(e){ return `Crypto feed unavailable, Sir.`; }
+    var d=await getJSON('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');
+    live('<div class="item"><b>Live Crypto</b><br>Bitcoin $'+d.bitcoin.usd+' • Ethereum $'+d.ethereum.usd+' • Solana $'+d.solana.usd+'</div>');
+    return 'Live market data, Sir: Bitcoin at $'+d.bitcoin.usd+', Ethereum at $'+d.ethereum.usd+'.';
+  }catch(e){ return 'Crypto feed unavailable, Sir.'; }
 }
 async function liveRugby(){
   try{
-    const espnUrl='https://site.api.espn.com/apis/site/v2/sports/rugby-league/nrl/scoreboard';
-    const proxy=`https://api.allorigins.win/raw?url=${encodeURIComponent(espnUrl)}`;
-    const r=await fetch(proxy); const d=await r.json(); const games=d.events||[];
-    if(!games.length){
-      live(`<div class="item"><b>🏉 Live Rugby - NRL</b><br>No live games at present, Sir.<br><a href="https://www.espn.com/rugby-league/scoreboard" target="_blank" rel="noopener">Open live scoreboard →</a></div>`);
-      return `No live fixtures at present, Sir. I shall keep monitoring.`;
-    }
-    const html=games.slice(0,6).map(g=>{
-      const home=g.competitions?.[0]?.competitors?.[0]; const away=g.competitions?.[0]?.competitors?.[1];
-      const status=g.status?.type?.description||''; const hName=home?.team?.displayName||'Home'; const aName=away?.team?.displayName||'Away';
-      return `<div class="item"><b>🏉 ${hName} ${home?.score||'0'} - ${away?.score||'0'} ${aName}</b><br><small>${status} • NRL Live</small></div>`;
+    var espnUrl='https://site.api.espn.com/apis/site/v2/sports/rugby-league/nrl/scoreboard';
+    var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(espnUrl);
+    var r=await fetch(proxy); var d=await r.json(); var games=d.events||[];
+    if(!games.length){ live('<div class="item"><b>Live Rugby - 【entity-NRL¦canonical_name=NRL】</b><br>No live games, Sir.<br><a href="https://www.espn.com/rugby-league/scoreboard" target="_blank" rel="noopener">Open 【entity-ESPN¦canonical_name=ESPN】 →</a></div>'); return 'No live fixtures at present, Sir.'; }
+    var html=games.slice(0,5).map(function(g){
+      var home=g.competitions[0].competitors[0]; var away=g.competitions[0].competitors[1];
+      return '<div class="item"><b>'+home.team.displayName+' '+(home.score||'0')+' - '+(away.score||'0')+' '+away.team.displayName+'</b></div>';
     }).join('');
-    live(`<div class="item"><b>🏉 LIVE RUGBY - NRL - ${new Date().toLocaleString()}</b></div>`+html);
-    return `Live NRL scores compiled in the feed below, Sir. I cannot, however, guarantee a victor before full-time.`;
-  }catch(e){
-    live(`<div class="item"><b>🏉 Live Rugby</b><br><a href="https://www.espn.com/rugby-league/scoreboard" target="_blank" rel="noopener">Open ESPN Live Rugby →</a></div>`);
-    return `Rugby feed blocked in preview, Sir. Open in Chrome.`;
-  }
+    live('<div class="item"><b>LIVE RUGBY - 【entity-NRL¦canonical_name=NRL】</b></div>'+html);
+    return 'Live 【entity-NRL¦canonical_name=NRL】 scores below, Sir.';
+  }catch(e){ return 'Rugby feed blocked in preview, Sir.'; }
 }
 async function freeSearch(topic){
   try{
-    const dd=await getJSON(`https://api.duckduckgo.com/?q=${encodeURIComponent(topic)}&format=json&no_html=1&skip_disambig=1`);
-    const txt=dd.AbstractText||dd.RelatedTopics?.[0]?.Text||'';
-    if(txt){ live(`<div class="item"><b>🔎 ${topic}</b><br>${txt}<br><small>DuckDuckGo FREE • ${new Date().toLocaleString()}</small></div>`); return txt; }
+    var dd=await getJSON('https://api.duckduckgo.com/?q='+encodeURIComponent(topic)+'&format=json&no_html=1&skip_disambig=1');
+    var txt=dd.AbstractText||(dd.RelatedTopics&&dd.RelatedTopics[0]&&dd.RelatedTopics[0].Text)||'';
+    if(txt){ live('<div class="item"><b>'+topic+'</b><br>'+txt+'</div>'); return txt; }
     throw new Error('no dd');
   }catch(e){
     try{
-      const d=await getJSON(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
-      live(`<div class="item"><b>🔎 ${d.title}</b><br>${d.extract||''}<br><a href="${d.content_urls?.desktop?.page||'#'}" target="_blank" rel="noopener">Read on Wikipedia →</a></div>`);
-      return d.extract||`Found it, Sir.`;
-    }catch(e2){ return `My apologies, Sir. I found no summary for ${topic}.`; }
+      var d=await getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(topic));
+      live('<div class="item"><b>'+d.title+'</b><br>'+(d.extract||'')+'</div>'); return d.extract||'Found it, Sir.';
+    }catch(e2){ return 'My apologies, Sir. No summary for '+topic+'.'; }
   }
-}
-async function realTimeSearch(q){
-  if(SEARCH_KEY){
-    try{
-      const r=await fetch('https://api.tavily.com/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:SEARCH_KEY,query:q,search_depth:"advanced",time_range:"day",include_answer:true,max_results:5})});
-      const d=await r.json(); if(d.answer){ const links=(d.results||[]).map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a>`).join('<br>'); live(`<div class="item"><b>🌐 LIVE - ${q}</b><br>${d.answer}<br><br>${links}</div>`); return d.answer; }
-    }catch(e){}
-  }
-  return await freeSearch(q);
 }
 async function reply(q){
-  const low=q.toLowerCase();
-  if(/hello|hey|hi\b/.test(low)) return `Good day, Sir. I trust you are well. All systems are fully operational. At your service.`;
-  if(low.includes('thank')) return `Always a pleasure, Sir.`;
-  if(low.includes('who are you')) return `I am B.I.C., Sir. Built-In Companion. Your personal Stark-style intelligence. At your service.`;
-  if(low.includes('time')) return `It is precisely ${new Date().toLocaleTimeString()}, Sir.`;
-  if(low.includes('date')) return `Today is ${new Date().toDateString()}, Sir.`;
-  if(low.includes('joke')) return `Very well, Sir. Why did the companion cross the road? To ensure you arrived safely on the other side, of course.`;
-  if(low.includes('status')) return `Status report, Sir: Power at 100 percent. Internet: live. BBC and CNN feeds: nominal. Rugby feed: nominal. Weather and markets: nominal. I am, as ever, at your service.`;
-  if(low.includes('how are you')) return `Running at peak efficiency, Sir. Thank you for asking. And yourself?`;
-  if(low.includes('pokie')||low.includes('pokies')||low.includes('slot')||low.includes('will pay')){
-    live(`<div class="item"><b>🎰 Pokies - The Truth</b><br>Every spin is RNG. Each spin is independent. No machine is due to pay. No site can predict which will pay.</div>`);
-    return `I must be candid, Sir. Pokies operate on a random number generator. No one — myself included — can predict which machine will pay, or when. Any who claim otherwise are, I am afraid, misleading you. Set a strict limit, Sir, and never chase losses.`;
-  }
-  if(low.includes('rugby')||low.includes('nrl')||low.includes('scores')) return await liveRugby();
-  if(low.includes('who will win')||low.includes('will win')) return `I cannot determine a victor before full-time, Sir. Form is guidance, not destiny. I shall show you the live scores and let the game decide.`;
-  if(low.includes('bbc asia')) return await liveNewsSource('bbc_asia');
-  if(low.includes('bbc')) return await liveNewsSource('bbc');
-  if(low.includes('cnn world')) return await liveNewsSource('cnn_world');
-  if(low.includes('cnn')) return await liveNewsSource('cnn');
-  if(low.includes('png')||low.includes('papua')) return await liveGoogleNews('Papua New Guinea');
-  if(low.includes('news')){ const m=q.match(/news (?:about|for|on)?\s*(.+)/i); return await liveGoogleNews(m?m[1].trim():'world'); }
-  if(low.includes('weather')) return await liveWeather();
-  if(low.includes('bitcoin')||low.includes('crypto')) return await liveCrypto();
-  if(low.includes('open youtube')){window.open('https://www.youtube.com','_blank'); return `Opening YouTube at once, Sir.`;}
-  if(low.includes('open google')){window.open('https://www.google.com','_blank'); return `Opening Google at once, Sir.`;}
-  if(low.includes('open maps')){window.open('https://www.google.com/maps','_blank'); return `Opening Maps at once, Sir.`;}
-  // Jarvis-style fallback for anything else
-  const s=await realTimeSearch(q);
-  return `I have consulted the live web, Sir. ${s}`;
+  try{
+    var low=q.toLowerCase();
+    var off=offlineReply(q); if(off) return off;
+    if(low.includes('pokie')||low.includes('pokies')||low.includes('slot')||low.includes('will pay')) return 'I must be candid, Sir. Pokies use RNG. No one can predict which will pay.';
+    if(low.includes('rugby')||low.includes(' nrl')||low.includes('scores')) return await liveRugby();
+    if(low.includes('who will win')) return 'I cannot determine a victor before full-time, Sir.';
+    if(low.includes('bbc asia')) return await liveNewsSource('bbc_asia');
+    if(low.includes('bbc')) return await liveNewsSource('bbc');
+    if(low.includes('cnn world')) return await liveNewsSource('cnn_world');
+    if(low.includes('cnn')) return await liveNewsSource('cnn');
+    if(low.includes('png')||low.includes('papua')) return await liveGoogleNews('Papua New Guinea');
+    if(low.includes('news')){ var m=q.match(/news (?:about|for|on)?\s*(.+)/i); return await liveGoogleNews(m?m[1].trim():'world'); }
+    if(low.includes('weather')) return await liveWeather();
+    if(low.includes('bitcoin')||low.includes('crypto')) return await liveCrypto();
+    if(low.includes('open youtube')){ window.open('https://www.youtube.com','_blank'); return 'Opening YouTube at once, Sir.'; }
+    if(low.includes('open google')){ window.open('https://www.google.com','_blank'); return 'Opening Google at once, Sir.'; }
+    if(low.includes('open maps')){ window.open('https://www.google.com/maps','_blank'); return 'Opening Maps at once, Sir.'; }
+    var s=await freeSearch(q); return 'I have consulted the live web, Sir. '+s;
+  }catch(e){ return 'My apologies, Sir. Error: '+e.message; }
 }
-async function ask(text){document.getElementById('q').value=text; await send();}
-async function send(){const inp=document.getElementById('q'); const q=inp.value.trim(); if(!q) return; add('user',q); inp.value=''; setStatus('Working on it, Sir…'); const r=await reply(q); add('bic',r); say(r); setStatus('At your service, Sir');}
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') send();});
-function listen(){ if(!hasSR){add('bic',`My apologies, Sir. Voice listening is restricted in Meta AI chat. Typing works here. Open in Chrome for full voice.`); return;} try{const SR=window.SpeechRecognition||window.webkitSpeechRecognition; const rec=new SR(); rec.lang='en-GB'; setStatus('Listening, Sir…'); rec.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript; send();}; rec.onerror=e=>{add('bic',`Voice failed, Sir (${e.error}). Typing remains available.`);}; rec.onend=()=>setStatus('At your service, Sir'); rec.start();}catch(e){add('bic',`Microphone could not start, Sir. Please allow mic in Chrome.`);}}
-// Load voices for Jarvis-style selection
-if(window.speechSynthesis){ speechSynthesis.onvoiceschanged=()=>{}; }
-add('bic',`Good day, Sir. I am B.I.C. — Built-In Companion. All systems are now fully operational. How may I assist you?`);
-liveNewsSource('bbc');
-liveWeather();
+async function send(){
+  try{
+    var inp=document.getElementById('q'); var q=inp.value.trim();
+    if(!q){ add('bic','I am listening, Sir. Type something and tap Send.'); return; }
+    add('user',q); inp.value=''; setStatus('Working on it, Sir…');
+    var r=await reply(q); add('bic',r); say(r); setStatus('At your service, Sir');
+  }catch(e){ add('bic','Error, Sir: '+e.message); }
+}
+function ask(text){ try{ document.getElementById('q').value=text; send(); }catch(e){} }
+function listen(){
+  if(!hasSR){ add('bic','My apologies, Sir. Voice blocked in Meta AI chat. Typing works. Open in Chrome for voice.'); return; }
+  try{
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition; var rec=new SR(); rec.lang='en-GB'; setStatus('Listening, Sir…');
+    rec.onresult=function(e){ document.getElementById('q').value=e.results[0][0].transcript; send(); };
+    rec.onerror=function(e){ add('bic','Voice failed, Sir ('+e.error+').'); };
+    rec.onend=function(){ setStatus('At your service, Sir'); };
+    rec.start();
+  }catch(e){ add('bic','Mic could not start, Sir. Allow mic in Chrome.'); }
+}
+try{
+  document.getElementById('sendBtn').addEventListener('click',send);
+  document.getElementById('wakeBtn').addEventListener('click',wake);
+  document.getElementById('voiceBtn').addEventListener('click',testVoice);
+  document.getElementById('chromeBtn').addEventListener('click',openInChrome);
+  document.getElementById('micBtn').addEventListener('click',listen);
+  document.getElementById('core').addEventListener('click',wake);
+  document.getElementById('bootBtn').addEventListener('click',runBoot);
+  document.getElementById('bootAgainBtn').addEventListener('click',runBoot);
+  document.getElementById('q').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); send(); } });
+  document.querySelectorAll('[data-ask]').forEach(function(b){ b.addEventListener('click',function(){ ask(b.getAttribute('data-ask')); }); });
+  document.getElementById('testBtn').addEventListener('click',function(){ add('bic','TEST PASSED, Sir. Buttons + text work.'); say('Test passed, Sir.'); });
+  logDebug('All buttons wired OK - Tap POWER ON to boot');
+}catch(e){ logDebug('Wiring error '+e.message); }
 </script></body></html>
